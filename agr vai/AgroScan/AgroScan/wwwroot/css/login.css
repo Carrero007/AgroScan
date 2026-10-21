@@ -1,5 +1,4 @@
 :root {
-    /* ── paleta verde (projeto antigo) ── */
     --paper: #FCFBF6;
     --paper-dim: #F4F1E7;
     --ink: #1B231C;
@@ -45,7 +44,7 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     overflow-x: hidden;
 }
 
@@ -58,20 +57,15 @@ button {
         outline-offset: 2px;
     }
 
-/* ═══════════════ Remove o ícone nativo de "mostrar senha" do
-   Edge/Chromium (::-ms-reveal), pra sobrar só o botão .peek
-   customizado, que é o menor e fica à direita ═══════════════ */
-input[type="password"]::-ms-reveal,
-input[type="password"]::-ms-clear {
+input[type="password"]::-ms-reveal, input[type="password"]::-ms-clear {
     display: none;
 }
 
-/* ═══════════════ MARCA ═══════════════ */
+/* ═══════════════ MARCA (agora no fluxo da página: não disputa espaço com o card) ═══════════════ */
 .brand {
-    position: fixed;
-    top: clamp(18px, 4vh, 32px);
-    left: clamp(18px, 4vw, 40px);
-    z-index: 50;
+    position: static;
+    flex-shrink: 0;
+    margin: clamp(16px, 3vh, 28px) 0 0;
     display: inline-flex;
     align-items: baseline;
     gap: 8px;
@@ -81,7 +75,7 @@ input[type="password"]::-ms-clear {
 .bname {
     font-family: 'Fraunces', serif;
     font-weight: 400;
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     letter-spacing: -0.025em;
     line-height: 1;
     color: var(--paper);
@@ -97,16 +91,16 @@ input[type="password"]::-ms-clear {
     align-items: center;
     justify-content: center;
     width: 100%;
-    padding: 90px 24px 40px;
+    padding: 16px 24px 8px;
 }
 
-/* ═══════════════ CARD PRINCIPAL ═══════════════ */
+/* ═══════════════ CARD PRINCIPAL (altura se adapta à tela) ═══════════════ */
 .main {
     position: relative;
     width: var(--card-w);
     min-width: var(--card-w);
-    height: var(--card-h);
-    min-height: var(--card-h);
+    height: min(var(--card-h), calc(100vh - 150px));
+    min-height: 640px;
     background-color: var(--paper);
     box-shadow: 0 32px 64px -12px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.06);
     border-radius: var(--r-lg);
@@ -127,7 +121,7 @@ input[type="password"]::-ms-clear {
 
     .form-container form {
         width: 100%;
-        padding: 0 64px;
+        padding: 24px 64px;
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -157,7 +151,7 @@ input[type="password"]::-ms-clear {
     font-size: 16.5px;
     color: var(--ink-soft);
     line-height: 1.55;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
     max-width: 38ch;
 }
 
@@ -257,6 +251,7 @@ input[type="text"], input[type="password"] {
     border: none;
     box-shadow: none;
     background: transparent;
+    padding-right: 42px;
 }
 
     .iw input:focus {
@@ -278,10 +273,6 @@ input:disabled {
     color: var(--ink-soft);
     background: var(--paper-dim);
     cursor: not-allowed;
-}
-
-.iw input {
-    padding-right: 42px;
 }
 
 .peek {
@@ -342,18 +333,15 @@ input:disabled {
     padding-left: 2px;
 }
 
-.field.invalid input,
-.field.invalid .iw {
+.field.invalid input, .field.invalid .iw {
     border-color: var(--danger);
 }
 
-    .field.invalid input:focus,
-    .field.invalid .iw:focus-within {
+    .field.invalid input:focus, .field.invalid .iw:focus-within {
         box-shadow: 0 0 0 4px rgba(180, 67, 46, 0.12);
     }
 
-.field.valid input,
-.field.valid .iw {
+.field.valid input, .field.valid .iw {
     border-color: var(--ok);
 }
 
@@ -513,7 +501,7 @@ input:disabled {
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 36px 44px;
+    padding: 28px 44px;
     transition: transform var(--swap) var(--ease);
     overflow-y: auto;
 }
@@ -572,7 +560,6 @@ input:disabled {
     }
 }
 
-/* ── mascote e painel visual ── */
 .vs-grid {
     position: absolute;
     inset: 0;
@@ -595,7 +582,7 @@ input:disabled {
 
 .mascot-frame {
     position: relative;
-    width: min(200px, 32vh);
+    width: min(200px, 28vh);
     aspect-ratio: 1;
     margin-bottom: 24px;
     animation: float-mascot 6s ease-in-out infinite;
@@ -772,7 +759,7 @@ input:disabled {
 
 /* ═══════════════ RODAPÉ ═══════════════ */
 .foot-note {
-    margin: 20px 0 30px;
+    margin: 12px 0 24px;
     font-size: 14px;
     color: var(--panel-text-dim);
     text-align: center;
@@ -783,37 +770,39 @@ input:disabled {
 @media (max-width: 1300px) {
     .main {
         transform: scale(0.88);
+        transform-origin: top center;
+        margin-bottom: -90px;
     }
 }
 
 @media (max-width: 1100px) {
     .main {
         transform: scale(0.76);
+        transform-origin: top center;
+        margin-bottom: -170px;
     }
 }
 
 @media (max-width: 900px) {
     .main {
         transform: scale(0.65);
-    }
-
-    .brand {
-        top: 14px;
-        left: 14px;
+        transform-origin: top center;
+        margin-bottom: -250px;
     }
 }
 
 @media (max-width: 700px) {
-    body {
-        align-items: flex-start;
+    .brand {
+        margin-top: 18px;
     }
 
     .stage {
-        padding: 76px 4px 20px;
+        padding: 14px 4px 12px;
     }
 
     .main {
         transform: none;
+        margin-bottom: 0;
         width: 100%;
         min-width: 0;
         height: auto;

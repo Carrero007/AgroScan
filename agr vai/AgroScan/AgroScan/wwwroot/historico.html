@@ -1,19 +1,19 @@
 ﻿<!DOCTYPE html>
 <html lang="pt-BR" class="dark">
 <head>
-<meta charset="UTF-8" />
-<script src="js/theme.js"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AgroScan — Histórico</title>
-<link rel="icon" type="image/png" href="imagens/sprout.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/dashboard.css" />
-<link rel="stylesheet" href="css/logout-modal.css" />
-<link rel="stylesheet" href="css/historico.css" />
-<link rel="stylesheet" href="css/tokens.css" />
-<link rel="manifest" href="/manifest.json">
-<meta name="theme-color" content="#4a7a58">
+    <meta charset="UTF-8" />
+    <script src="js/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgroScan — Histórico</title>
+    <link rel="icon" type="image/png" href="imagens/sprout.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/logout-modal.css" />
+    <link rel="stylesheet" href="css/historico.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#4a7a58">
 </head>
 <body>
     <div class="sidebar-overlay" id="overlay"></div>
@@ -52,7 +52,7 @@
             <div class="topbar-title" style="font-size:16px;font-weight:600;">Histórico de diagnósticos</div>
             <div class="topbar-actions">
                 <button class="btn-outline" id="btnExportarPdf" onclick="exportarHistoricoPDF()" title="Exportar histórico em PDF">Exportar PDF</button>
-                <a href="diagnosticar.html"><button class="btn-primary"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" /></svg>Novo diagnóstico</button></a>
+                <a href="diagnosticar.html" title="Novo diagnóstico"><button class="btn-primary"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14" /></svg>Novo diagnóstico</button></a>
                 <div class="divider"></div><button class="icon-btn" id="themeBtn" title="Alternar tema">
                     <svg id="sunIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
                     <svg id="moonIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16" style="display:none"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
@@ -134,5 +134,22 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <script src="js/historico.js"></script>
+    <script>
+        // Menu sanduíche (estava faltando nesta página)
+        (function () {
+            var menuBtn = document.getElementById('menuBtn');
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('overlay');
+            if (!menuBtn || !sidebar || !overlay) return;
+            function fechar() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+            menuBtn.addEventListener('click', function () {
+                sidebar.classList.toggle('open');
+                overlay.classList.toggle('show');
+            });
+            overlay.addEventListener('click', fechar);
+            sidebar.addEventListener('click', function (e) { if (e.target.closest('a')) fechar(); });
+        })();
+    </script>
     <script src="js/sprout.js" defer></script>
-</body></html>
+</body>
+</html>

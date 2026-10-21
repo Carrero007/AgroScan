@@ -117,7 +117,6 @@
     color: var(--primary);
 }
 
-/* variantes de cor para .badge (base já vem de dashboard.css) */
 .badge-fungica {
     background: color-mix(in oklch, var(--chart-4) 15%, transparent);
     color: var(--chart-4);
@@ -228,19 +227,22 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 10px;
     padding: 20px 24px;
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     background: var(--card);
+    z-index: 2;
 }
 
 .modal-title {
     font-size: 17px;
     font-weight: 600;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
-/* ── Ações do cabeçalho do modal (exportar PDF + fechar) ─────── */
 .modal-header-actions {
     display: flex;
     align-items: center;
@@ -313,15 +315,9 @@
     color: var(--foreground);
     opacity: .85;
     line-height: 1.6;
+    overflow-wrap: anywhere;
 }
 
-@media (max-width:640px) {
-    .modal-row {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ── MODAL DE PERFIL — input com mesmo visual do resto do app ── */
 .modal-body .field label {
     display: block;
     font-size: 14px;
@@ -352,3 +348,244 @@
         background: var(--card);
         border-color: var(--ring);
     }
+
+/* ═══════════ RESPONSIVO ═══════════ */
+
+/* Tablet/notebook pequeno: tabela rola na horizontal em vez de quebrar */
+@media (max-width: 1100px) {
+    .card {
+        overflow-x: auto;
+    }
+
+        .card table {
+            min-width: 860px;
+        }
+
+    .paginacao {
+        position: sticky;
+        left: 0;
+    }
+}
+
+/* Mobile: cada diagnóstico vira um cartão */
+@media (max-width: 700px) {
+    .card {
+        overflow: visible;
+    }
+
+        .card table {
+            min-width: 0;
+        }
+
+        .card thead {
+            display: none;
+        }
+
+        .card table, .card tbody {
+            display: block;
+            width: 100%;
+        }
+
+            .card tbody tr {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px 14px;
+                padding: 14px 16px;
+                border-bottom: 1px solid var(--border);
+            }
+
+                .card tbody tr:last-child {
+                    border-bottom: none;
+                }
+
+            .card tbody td {
+                display: block;
+                padding: 0;
+                text-align: left !important;
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+                .card tbody td::before {
+                    content: attr(data-label);
+                    display: block;
+                    font-size: 11.5px;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: .06em;
+                    color: var(--muted-fg);
+                    margin-bottom: 3px;
+                }
+                /* rótulos por posição (o JS não gera data-label) */
+                .card tbody td:nth-child(1)::before {
+                    content: "Data";
+                }
+
+                .card tbody td:nth-child(2)::before {
+                    content: "Hortaliça";
+                }
+
+                .card tbody td:nth-child(3)::before {
+                    content: "Doença / Praga";
+                }
+
+                .card tbody td:nth-child(4)::before {
+                    content: "Tipo";
+                }
+
+                .card tbody td:nth-child(5)::before {
+                    content: "Gravidade";
+                }
+
+                .card tbody td:nth-child(6)::before {
+                    content: "Risco de propagação";
+                }
+
+                .card tbody td:nth-child(7)::before {
+                    content: "Confiança";
+                }
+
+                .card tbody td:nth-child(3) {
+                    grid-column: 1 / -1;
+                }
+
+                .card tbody td:nth-child(8) {
+                    grid-column: 1 / -1;
+                }
+
+                    .card tbody td:nth-child(8)::before {
+                        display: none;
+                    }
+
+                .card tbody td.c-actions {
+                    display: flex;
+                    gap: 8px;
+                }
+
+                    .card tbody td.c-actions .btn-row {
+                        flex: 1;
+                        justify-content: center;
+                        display: inline-flex;
+                        align-items: center;
+                        height: 38px !important;
+                    }
+
+                /* linha "sem registros / erro / skeleton" ocupa tudo */
+                .card tbody td[colspan] {
+                    grid-column: 1 / -1;
+                }
+
+                    .card tbody td[colspan]::before {
+                        display: none;
+                    }
+
+            .card tbody tr:has(td[colspan]) {
+                display: block;
+                padding: 0;
+            }
+
+    .paginacao {
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px 16px;
+        position: static;
+    }
+
+    /* barra de filtros em tela cheia */
+    .filter-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 10px;
+        align-items: end;
+    }
+
+        .filter-bar label {
+            grid-row: 1;
+        }
+
+            .filter-bar label:nth-of-type(1) {
+                grid-column: 1;
+            }
+
+            .filter-bar label:nth-of-type(2) {
+                grid-column: 2;
+            }
+
+        .filter-bar .filter-select {
+            grid-row: 2;
+            width: 100%;
+            min-width: 0;
+        }
+
+    /* topbar compacta */
+    .topbar {
+        padding: 0 12px;
+        gap: 8px;
+    }
+
+    .topbar-title {
+        flex: 1;
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        font-size: 15px !important;
+    }
+
+    .topbar-actions {
+        gap: 6px;
+        flex-shrink: 0;
+        margin-left: 0;
+    }
+
+        .topbar-actions .divider {
+            display: none;
+        }
+
+    #btnExportarPdf {
+        display: none;
+    }
+
+    .topbar-actions .btn-primary {
+        padding: 0 10px;
+        font-size: 0;
+        gap: 0;
+        height: 34px;
+    }
+
+        .topbar-actions .btn-primary svg {
+            width: 16px;
+            height: 16px;
+        }
+
+    .page-header-left h1 {
+        font-size: 22px;
+    }
+
+    /* modal em quase tela cheia */
+    .overlay {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .modal {
+        max-height: 92vh;
+        border-radius: 16px 16px 12px 12px;
+    }
+
+    .modal-header {
+        padding: 14px 16px;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-row {
+        grid-template-columns: 1fr;
+    }
+
+    .modal-header-actions {
+        gap: 6px;
+    }
+}
