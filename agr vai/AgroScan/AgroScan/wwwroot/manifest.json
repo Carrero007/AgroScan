@@ -1,7 +1,7 @@
 {
-  "name": "AgroScan - Diagnóstico Agronômico",
+  "name": "AgroScan - Diagnï¿½stico Agronï¿½mico",
   "short_name": "AgroScan",
-  "description": "Diagnóstico de pragas e doenças em hortaliças com IA",
+  "description": "Diagnï¿½stico de pragas e doenï¿½as em hortaliï¿½as com IA",
   "start_url": "/dashboard.html",
   "display": "standalone",
   "background_color": "#0a0a0a",
@@ -9,13 +9,13 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "imagens/icon-192.png",
+      "src": "imagens/icon.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "imagens/icon-512.png",
+      "src": "imagens/icon.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
