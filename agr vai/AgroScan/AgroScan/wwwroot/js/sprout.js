@@ -37,6 +37,14 @@
 
     function el(tag, cls, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; }
 
+
+    function md(t) {
+        return String(t || '')
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/^\s*[*\-]\s+/gm, '• ')
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/\*(.+?)\*/g, '<em>$1</em>');
+    }
     function init() {
         const st = el('style'); st.textContent = css; document.head.appendChild(st);
 
@@ -58,7 +66,7 @@
         panel.append(head, msgs, quick, form);
         document.body.append(panel, bubble);
 
-        function add(txt, tipo) { const m = el('div', 'sp-m ' + tipo, txt); msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m; }
+        function add(txt, tipo) { const m = el('div', 'sp-m ' + tipo); if (tipo === 'bot') m.innerHTML = md(txt); else m.textContent = txt; msgs.appendChild(m); msgs.scrollTop = msgs.scrollHeight; return m; }
         add('Oi! Eu sou o Sprout. Posso te ajudar a usar o AgroScan ou tirar dúvidas sobre hortaliças e cultivo.', 'bot');
 
         Object.keys(RAPIDAS).forEach(k => {

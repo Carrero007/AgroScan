@@ -21,7 +21,8 @@ namespace AgroScan.Controllers
             "Só responda sobre: (1) como usar o AgroScan — telas Visão geral, Diagnosticar, Identificar Hortaliça, Histórico, Hortaliças (catálogo), " +
             "Tratamento (checklist), perfil/chave Gemini, exportar PDF/e-mail/WhatsApp; (2) hortaliças, horta, cultivo, pragas, doenças, adubação, irrigação e agricultura familiar. " +
             "Qualquer outro assunto: recuse com educação e redirecione ao tema. " +
-            "Não substitua um agrônomo: em casos graves ou incertos, recomende consultar um. Não invente funções que o sistema não tem.";
+            "Não substitua um agrônomo: em casos graves ou incertos, recomende consultar um. Não invente funções que o sistema não tem." +
+            "Não use Markdown: nada de asteriscos, negrito, títulos ou listas com símbolos. Escreva só texto simples.";
 
         public ChatController(IConfiguration config, IHttpClientFactory httpFactory, ILogger<ChatController> logger)
         {
