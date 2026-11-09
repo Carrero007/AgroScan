@@ -142,3 +142,23 @@ CREATE TABLE [dbo].[RefreshTokens] (
     CONSTRAINT [FK_RefreshTokens_Usuarios] FOREIGN KEY ([UsuarioId]) REFERENCES [dbo].[Usuarios] ([UsuarioId]) ON DELETE CASCADE
 );
 GO
+
+IF OBJECT_ID('dbo.TratamentoFotos') IS NULL
+CREATE TABLE dbo.TratamentoFotos(
+ FotoId INT IDENTITY(1,1) PRIMARY KEY,
+ DiagnosticoId INT NOT NULL,
+ Arquivo VARCHAR(100) NOT NULL,
+ Mime VARCHAR(30) NOT NULL,
+ Legenda NVARCHAR(200) NULL,
+ DataFoto DATETIME NOT NULL DEFAULT GETDATE(),
+ CONSTRAINT FK_TF_Diag FOREIGN KEY(DiagnosticoId) REFERENCES dbo.Diagnosticos(DiagnosticoId) ON DELETE CASCADE);
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE name='IX_TF_Diag') CREATE INDEX IX_TF_Diag ON dbo.TratamentoFotos(DiagnosticoId);
+
+GO
+
+IF COL_LENGTH('dbo.Hortalicas','ImagemArquivo') IS NULL ALTER TABLE dbo.Hortalicas ADD ImagemArquivo VARCHAR(100) NULL;
+IF COL_LENGTH('dbo.Hortalicas','ImagemMime') IS NULL ALTER TABLE dbo.Hortalicas ADD ImagemMime VARCHAR(30) NULL;
+
+GO
+
+
