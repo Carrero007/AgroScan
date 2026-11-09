@@ -1,7 +1,7 @@
 ﻿// AgroScan Service Worker — cache de shell estático para abrir rápido
 // mesmo com conexão ruim no campo. A análise por IA sempre exige rede
 // (não dá pra rodar Gemini offline), então não é cacheada.
-const CACHE_NAME = 'agroscan-shell-v2';
+const CACHE_NAME = 'agroscan-shell-v3';
 const SHELL_FILES = [
     '/dashboard.html',
     '/diagnosticar.html',
@@ -16,6 +16,8 @@ const SHELL_FILES = [
     '/css/hortalicas.css',
     '/css/tokens.css',
     '/css/logout-modal.css',
+    '/css/ux.css',
+    '/js/ui.js',
     '/js/Auth.js',
     '/js/theme.js',
     '/js/notifications.js',

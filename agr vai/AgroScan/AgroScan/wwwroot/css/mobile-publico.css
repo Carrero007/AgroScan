@@ -1,0 +1,31 @@
+/* mobile-publico.css — landing (index.html) e login (login.html). Carregar por último. */
+html{scroll-padding-top:4.5rem}
+.forgot{display:none} /* link sem função (href="#") */
+.peek{width:44px!important;height:44px!important;right:0!important}
+@media(max-width:700px){
+ .animate-float,.rec-card{animation:none!important}
+ .btn-primary,.btn-ghost-fancy{min-height:48px;justify-content:center}
+ .acc-trigger{min-height:56px}
+ .mobile-menu-content a{min-height:48px;display:flex;align-items:center}
+ .section-header{margin-bottom:2rem}
+ .stat-num{font-size:2.25rem}
+ .device-anim-wrap{height:15rem}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+/* login: layout empilhado também em tablets (<=900px), sem o card escalado */
+@media(max-width:900px){
+ .main{transform:none!important;margin-bottom:0!important;width:min(100%,520px);min-width:0;height:auto;min-height:0;border-radius:var(--r-md)}
+ .stage{padding:14px 12px 12px}
+ .form-container{position:relative;width:100%;height:auto;transition:none}
+ .form-container form{padding:32px 22px;max-height:none}
+ .cadastro-container{display:none}
+ .main.right-panel-active .cadastro-container{display:flex;transform:none;opacity:1}
+ .main.right-panel-active .login-container{display:none}
+ .overlay-container{display:none}
+ .row2{grid-template-columns:1fr;gap:0}.row2 .field{margin-bottom:16px}
+ .subtitle{max-width:none}
+ .mobile-switch{display:block;margin-top:20px;font-size:15.5px;color:var(--ink-soft)}
+ .mobile-switch a{display:inline-block;padding:10px 4px;color:var(--ok);font-weight:700;text-decoration:underline;cursor:pointer}
+ input[type=text],input[type=password]{height:52px}
+ .btn{height:54px}
+}
