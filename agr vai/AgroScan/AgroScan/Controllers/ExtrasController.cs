@@ -4,20 +4,17 @@ using Microsoft.Data.SqlClient;
 
 namespace AgroScan.Controllers
 {
-    // Histórico com filtros no servidor + fotos de evolução do tratamento.
-    // Fotos ficam em disco (App_Data/fotos); o banco guarda só o nome do arquivo.
+    // Histórico com filtros no servidor. (Fotos agora vivem no FotosController, gravadas no banco.)
     [ApiController]
     [Authorize]
     public class ExtrasController : ControllerBase
     {
         private readonly IConfiguration _c;
-        private readonly IWebHostEnvironment _env;
         private readonly ILogger<ExtrasController> _log;
-        public ExtrasController(IConfiguration c, IWebHostEnvironment env, ILogger<ExtrasController> log) { _c = c; _env = env; _log = log; }
+        public ExtrasController(IConfiguration c, ILogger<ExtrasController> log) { _c = c; _log = log; }
 
         private int Uid => int.TryParse(User.FindFirst("sub")?.Value, out var i) ? i : 0;
         private string Cs => _c.GetConnectionString("DefaultConnection")!;
-        private string Pasta => Path.Combine(_env.ContentRootPath, "App_Data", "fotos");
         private static string? S(SqlDataReader r, string c) => r[c] == DBNull.Value ? null : r[c].ToString();
 
         [HttpGet("api/historico")]
@@ -39,6 +36,8 @@ namespace AgroScan.Controllers
             if (dias.HasValue && dias > 0) { w += " AND d.DataDiagnostico>=DATEADD(DAY,-@dias,GETDATE())"; ps.Add(("@dias", dias.Value)); }
             var dir = ordem == "asc" ? "ASC" : "DESC";
             const string from = " FROM Diagnosticos d LEFT JOIN Hortalicas h ON h.HortalicaId=d.HortalicaId WHERE ";
+            // Lista colunas explicitamente: NÃO carrega a imagem (ImagemBase64) em cada linha.
+            const string cols = "d.DiagnosticoId,d.HortalicaId,d.TipoDiagnostico,d.NomeDoenca,d.NomeCientifico,d.AgenteCausador,d.Confianca,d.Gravidade,d.RiscoPropagacao,d.SintomasObservados,d.TratamentoEcologico,d.TratamentoQuimico,d.Prevencao,d.PlantasAfetadas,d.DataDiagnostico,h.NomePopular AS HortalicaNome";
             try
             {
                 using var conn = new SqlConnection(Cs); conn.Open();
@@ -49,7 +48,7 @@ namespace AgroScan.Controllers
                     total = (int)cc.ExecuteScalar()!;
                 }
                 var lista = new List<object>();
-                using var cmd = new SqlCommand($"SELECT d.*, h.NomePopular AS HortalicaNome{from}{w} ORDER BY d.DataDiagnostico {dir}, d.DiagnosticoId DESC OFFSET @off ROWS FETCH NEXT @tam ROWS ONLY", conn);
+                using var cmd = new SqlCommand($"SELECT {cols}{from}{w} ORDER BY d.DataDiagnostico {dir}, d.DiagnosticoId DESC OFFSET @off ROWS FETCH NEXT @tam ROWS ONLY", conn);
                 foreach (var (n, v) in ps) cmd.Parameters.AddWithValue(n, v);
                 cmd.Parameters.AddWithValue("@off", (pagina - 1) * tamanho);
                 cmd.Parameters.AddWithValue("@tam", tamanho);
@@ -81,84 +80,6 @@ namespace AgroScan.Controllers
                 _log.LogError(ex, "Erro no historico filtrado.");
                 return StatusCode(500, new { erro = "Erro ao listar histórico." });
             }
-        }
-
-        private bool Dono(SqlConnection conn, int diagId)
-        {
-            using var c = new SqlCommand("SELECT COUNT(1) FROM Diagnosticos WHERE DiagnosticoId=@d AND UsuarioId=@u", conn);
-            c.Parameters.AddWithValue("@d", diagId); c.Parameters.AddWithValue("@u", Uid);
-            return (int)c.ExecuteScalar()! > 0;
-        }
-
-        [HttpGet("api/tratamento/{diagnosticoId:int}/fotos")]
-        public IActionResult ListarFotos(int diagnosticoId)
-        {
-            using var conn = new SqlConnection(Cs); conn.Open();
-            if (!Dono(conn, diagnosticoId)) return NotFound(new { erro = "Diagnóstico não encontrado." });
-            var l = new List<object>();
-            using var c = new SqlCommand("SELECT FotoId,Legenda,DataFoto FROM TratamentoFotos WHERE DiagnosticoId=@d ORDER BY DataFoto,FotoId", conn);
-            c.Parameters.AddWithValue("@d", diagnosticoId);
-            using var r = c.ExecuteReader();
-            while (r.Read()) l.Add(new { fotoId = (int)r["FotoId"], legenda = S(r, "Legenda"), dataFoto = (DateTime)r["DataFoto"] });
-            return Ok(l);
-        }
-
-        [HttpPost("api/tratamento/{diagnosticoId:int}/fotos")]
-        [RequestSizeLimit(8 * 1024 * 1024)]
-        public async Task<IActionResult> EnviarFoto(int diagnosticoId, IFormFile foto, [FromForm] string? legenda)
-        {
-            if (foto == null || foto.Length == 0) return BadRequest(new { erro = "Nenhuma foto enviada." });
-            if (foto.Length > 5 * 1024 * 1024) return BadRequest(new { erro = "Foto muito grande (máx. 5 MB)." });
-            var mime = (foto.ContentType ?? "").ToLowerInvariant();
-            var ext = mime switch { "image/jpeg" => ".jpg", "image/png" => ".png", "image/webp" => ".webp", _ => "" };
-            if (ext == "") return BadRequest(new { erro = "Use JPG, PNG ou WEBP." });
-
-            using var conn = new SqlConnection(Cs); conn.Open();
-            if (!Dono(conn, diagnosticoId)) return NotFound(new { erro = "Diagnóstico não encontrado." });
-            using (var cc = new SqlCommand("SELECT COUNT(1) FROM TratamentoFotos WHERE DiagnosticoId=@d", conn))
-            {
-                cc.Parameters.AddWithValue("@d", diagnosticoId);
-                if ((int)cc.ExecuteScalar()! >= 30) return BadRequest(new { erro = "Limite de 30 fotos por tratamento." });
-            }
-            Directory.CreateDirectory(Pasta);
-            var nome = Guid.NewGuid().ToString("N") + ext;
-            await using (var fs = System.IO.File.Create(Path.Combine(Pasta, nome))) await foto.CopyToAsync(fs);
-            if (legenda != null && legenda.Length > 200) legenda = legenda[..200];
-            using var ins = new SqlCommand("INSERT INTO TratamentoFotos(DiagnosticoId,Arquivo,Mime,Legenda) OUTPUT INSERTED.FotoId VALUES(@d,@a,@m,@l)", conn);
-            ins.Parameters.AddWithValue("@d", diagnosticoId); ins.Parameters.AddWithValue("@a", nome);
-            ins.Parameters.AddWithValue("@m", mime); ins.Parameters.AddWithValue("@l", (object?)legenda ?? DBNull.Value);
-            return Ok(new { sucesso = true, fotoId = (int)ins.ExecuteScalar()! });
-        }
-
-        [HttpGet("api/tratamento/foto/{fotoId:int}")]
-        public IActionResult BaixarFoto(int fotoId)
-        {
-            using var conn = new SqlConnection(Cs); conn.Open();
-            using var c = new SqlCommand(@"SELECT f.Arquivo,f.Mime FROM TratamentoFotos f JOIN Diagnosticos d ON d.DiagnosticoId=f.DiagnosticoId
-                WHERE f.FotoId=@f AND d.UsuarioId=@u", conn);
-            c.Parameters.AddWithValue("@f", fotoId); c.Parameters.AddWithValue("@u", Uid);
-            using var r = c.ExecuteReader();
-            if (!r.Read()) return NotFound();
-            var path = Path.Combine(Pasta, Path.GetFileName(r["Arquivo"].ToString()!));
-            if (!System.IO.File.Exists(path)) return NotFound();
-            return PhysicalFile(path, r["Mime"].ToString()!);
-        }
-
-        [HttpDelete("api/tratamento/foto/{fotoId:int}")]
-        public IActionResult ExcluirFoto(int fotoId)
-        {
-            using var conn = new SqlConnection(Cs); conn.Open();
-            string? arq;
-            using (var c = new SqlCommand(@"SELECT f.Arquivo FROM TratamentoFotos f JOIN Diagnosticos d ON d.DiagnosticoId=f.DiagnosticoId
-                WHERE f.FotoId=@f AND d.UsuarioId=@u", conn))
-            {
-                c.Parameters.AddWithValue("@f", fotoId); c.Parameters.AddWithValue("@u", Uid);
-                arq = c.ExecuteScalar() as string;
-            }
-            if (arq == null) return NotFound();
-            using (var d = new SqlCommand("DELETE FROM TratamentoFotos WHERE FotoId=@f", conn)) { d.Parameters.AddWithValue("@f", fotoId); d.ExecuteNonQuery(); }
-            try { System.IO.File.Delete(Path.Combine(Pasta, Path.GetFileName(arq))); } catch { }
-            return Ok(new { sucesso = true });
         }
     }
 }

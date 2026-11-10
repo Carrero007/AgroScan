@@ -1,4 +1,4 @@
-﻿namespace AgroScan.Models
+namespace AgroScan.Models
 {
     // ── ENTIDADES ─────────────────────────────────────────────────
 
@@ -77,6 +77,8 @@
         public DateTime? DataInicioTratamento { get; set; }
         public DateTime? DataConclusaoTratamento { get; set; }
         public string? TratamentoPassosJson { get; set; }
+        // Foto usada no diagnóstico (JPEG em base64, já reduzida pelo cliente), guardada no banco.
+        public string? ImagemBase64 { get; set; }
     }
     // ── DTOs de autenticação ─────────────────────────────────────
 
@@ -92,7 +94,6 @@
         public string CPF { get; set; } = string.Empty;
         public string Senha { get; set; } = string.Empty;
         public string Cep { get; set; } = string.Empty;
-        // Preenchidos no cliente a partir do ViaCEP; o servidor revalida antes de gravar.
         public string? Cidade { get; set; }
         public string? Estado { get; set; }
     }
@@ -103,7 +104,7 @@
         public DateTime Expiracao { get; set; }
         public string Nome { get; set; } = string.Empty;
         public int UsuarioId { get; set; }
-        public string Cep { get; set; } = string.Empty; 
+        public string Cep { get; set; } = string.Empty;
     }
     public class RefreshTokenRequest
     {
@@ -116,8 +117,6 @@
     {
         public string ImagemBase64 { get; set; } = string.Empty;
         public string MimeType { get; set; } = "image/jpeg";
-
-        // Contexto agronômico — melhora drasticamente a precisão da IA
         public string? HortalicaNome { get; set; }
         public string? RegiaoClima { get; set; }
         public string? EstagioPlanta { get; set; }

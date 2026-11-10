@@ -34,3 +34,8 @@
     document.querySelector('#resultPanel .btn-salvar')?.parentElement?.insertAdjacentHTML('beforebegin', '<div class="prox-passos"><strong>O que fazer agora</strong><ol><li>Salve no histórico.</li><li>Siga o protocolo de tratamento acima, começando pelo passo 1.</li><li>Acompanhe o progresso e registre fotos em <a href="historico.html">Histórico → Tratamento</a>.</li></ol></div>');
   };
 })();
+(function () {
+    const fa = Auth.fetchAuth;
+    const red = () => new Promise(ok => { const i = new Image(); i.onload = () => { const s = Math.min(1, 800 / Math.max(i.width, i.height)), c = document.createElement('canvas'); c.width = Math.round(i.width * s); c.height = Math.round(i.height * s); c.getContext('2d').drawImage(i, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', .75).split(',')[1]); }; i.onerror = () => ok(null); i.src = 'data:' + mimeType + ';base64,' + imagemBase64; });
+    Auth.fetchAuth = async (u, o = {}) => { if (String(u).includes('/api/diagnostico/salvar') && imagemBase64) { try { const b = JSON.parse(o.body); b.imagemBase64 = await red(); o = { ...o, body: JSON.stringify(b) }; } catch { } } return fa(u, o); };
+})();

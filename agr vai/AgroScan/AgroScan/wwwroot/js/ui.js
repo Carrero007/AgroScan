@@ -23,3 +23,4 @@
     document.querySelectorAll('.icon-btn[title]:not([aria-label])').forEach(b => b.setAttribute('aria-label', b.title));
   });
 })();
+var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/mobile.css'; document.head.appendChild(l); var s = document.createElement('script'); s.src = 'js/mobile.js'; document.head.appendChild(s);

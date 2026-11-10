@@ -149,13 +149,29 @@ namespace AgroScan.Controllers
             try
             {
                 using var conn = new SqlConnection(ConnStr);
-                using var cmd = new SqlCommand(
-                    "DELETE FROM Hortalicas WHERE HortalicaId = @Id AND UsuarioId = @uid", conn);
-                cmd.Parameters.AddWithValue("@Id", id);
-                cmd.Parameters.AddWithValue("@uid", UsuarioIdAtual);
                 conn.Open();
-                var rows = cmd.ExecuteNonQuery();
-                return rows > 0 ? Ok(new { sucesso = true }) : NotFound();
+                using var tx = conn.BeginTransaction();
+
+                using (var cmdDiag = new SqlCommand(
+                    "UPDATE Diagnosticos SET HortalicaId = NULL WHERE HortalicaId = @Id AND UsuarioId = @uid", conn, tx))
+                {
+                    cmdDiag.Parameters.AddWithValue("@Id", id);
+                    cmdDiag.Parameters.AddWithValue("@uid", UsuarioIdAtual);
+                    cmdDiag.ExecuteNonQuery();
+                }
+
+                int rows;
+                using (var cmd = new SqlCommand(
+                    "DELETE FROM Hortalicas WHERE HortalicaId = @Id AND UsuarioId = @uid", conn, tx))
+                {
+                    cmd.Parameters.AddWithValue("@Id", id);
+                    cmd.Parameters.AddWithValue("@uid", UsuarioIdAtual);
+                    rows = cmd.ExecuteNonQuery();
+                }
+
+                if (rows == 0) { tx.Rollback(); return NotFound(); }
+                tx.Commit();
+                return Ok(new { sucesso = true });
             }
             catch (Exception ex)
             {

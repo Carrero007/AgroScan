@@ -1,0 +1,38 @@
+html,body{max-width:100%;overflow-x:hidden}
+.main,.main-wrap,.page-body,main,#conteudo{min-width:0;max-width:100%}
+.sidebar{height:100dvh;padding-bottom:env(safe-area-inset-bottom)}
+.btn-outline{height:40px;padding:0 14px;background:transparent;border:1px solid var(--border);border-radius:var(--radius);color:var(--foreground);font:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.h-card-emoji{display:none!important}
+.upload-zone:has(+ .preview-img[src]),.foto-dicas:has(~ .preview-img[src]){display:none}
+.upload-zone:has(+ .preview-img[src]) + .preview-img{margin-top:0;max-height:320px}
+.has-logo .sidebar-logo-icon{background:url(../imagens/logo.png) center/cover no-repeat!important;overflow:hidden}
+.has-logo .sidebar-logo-icon::before{display:none!important}
+.fb-item{display:flex;align-items:center;gap:8px}
+.fe-form{grid-template-columns:minmax(0,1fr)}
+.fe-form input[type=file]{width:100%;min-width:0;box-sizing:border-box;padding:10px;border:1.5px dashed var(--border);border-radius:12px;background:var(--muted);color:var(--muted-fg);font-size:14px;cursor:pointer}
+.fe-form input[type=file]::file-selector-button{margin-right:12px;padding:9px 14px;border:0;border-radius:9px;background:var(--primary);color:var(--primary-fg);font:inherit;font-weight:600;cursor:pointer}
+.fe-diag{margin:0 0 16px}
+.fe-diag img{width:100%;max-height:320px;object-fit:cover;border-radius:12px;border:1px solid var(--border);display:block}
+.fe-diag figcaption{font-size:13.5px;color:var(--muted-fg);margin-top:6px}
+.trat-step-text .desc,.trat-extra-card .b,.det-body,.c-strong{overflow-wrap:anywhere}
+.r-metrics{flex-wrap:wrap}
+@media(max-width:1024px){.sidebar{width:min(86vw,300px)}}
+@media(max-width:700px){
+.filter-bar{display:grid!important;grid-template-columns:1fr 1fr;gap:10px}
+.fb-item{flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.fb-item:nth-child(3){grid-column:1/-1}
+.fb-item label{grid-row:auto!important;grid-column:auto!important;font-size:13px;margin:0}
+.filter-bar .filter-select{grid-row:auto!important;grid-column:auto!important;width:100%;min-width:0!important;height:44px}
+#btnLimpar{grid-column:1/-1}
+.topbar-actions .btn-primary{font-size:0;gap:0;padding:0 12px;min-width:44px;justify-content:center}
+.topbar-actions .btn-primary svg{width:18px;height:18px}
+main,.page-body{padding-bottom:96px!important}
+.trat-header-card{padding:18px 16px;gap:16px}
+.trat-timeline{padding:16px}
+.trat-actions .trat-btn{flex:1 1 100%;justify-content:center}
+.fe-lista{grid-template-columns:repeat(2,1fr)}
+.page-header-left h1{font-size:22px}
+.result-panel{padding:14px}
+.r-doenca{font-size:19px}
+.card-header,.card-body{padding-left:16px;padding-right:16px}
+}

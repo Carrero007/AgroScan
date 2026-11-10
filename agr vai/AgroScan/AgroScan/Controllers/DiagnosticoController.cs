@@ -1,4 +1,4 @@
-﻿using AgroScan.Models;
+using AgroScan.Models;
 using AgroScan.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,16 +16,12 @@ namespace AgroScan.Controllers
     [Authorize]
     public class DiagnosticoController : ControllerBase
     {
-
         private readonly IConfiguration _config;
         private readonly HttpClient _http;
         private readonly ILogger<DiagnosticoController> _logger;
         private readonly CryptoService _crypto;
         private string ConnStr => _config.GetConnectionString("DefaultConnection")!;
 
-        // Fonte técnica padrão usada como fallback quando a IA não preenche
-        // fonteNome/fonteUrl (ou preenche vazio/inválido). Mantém sempre a
-        // Embrapa como referência-base do diagnóstico agronômico.
         private const string FonteNomePadrao = "Embrapa Hortaliças";
         private const string FonteUrlPadrao = "https://www.embrapa.br/hortalicas";
         private const string AvisoConsultaPadrao = "Em caso de dúvida, consulte um agrônomo de confiança antes de aplicar qualquer tratamento.";
@@ -52,10 +48,6 @@ namespace AgroScan.Controllers
             _crypto = crypto;
         }
 
-        /// <summary>
-        /// Resolve a chave do Gemini: primeiro a do usuário (criptografada no banco);
-        /// se não houver, usa a do servidor, a menos que Gemini:ExigirChaveUsuario = true.
-        /// </summary>
         private (string? chave, bool doUsuario) ObterChaveGemini()
         {
             try
@@ -81,13 +73,9 @@ namespace AgroScan.Controllers
 
             try
             {
-                var nomeArquivo = Path
-                    .GetFileNameWithoutExtension(req.NomeArquivo)
-                    .ToLower()
-                    .Trim();
+                var nomeArquivo = Path.GetFileNameWithoutExtension(req.NomeArquivo).ToLower().Trim();
 
                 using var conn = new SqlConnection(ConnStr);
-
                 const string sql = @"
         SELECT TOP 1 d.*
         FROM DiagnosticosDemo dd
@@ -96,13 +84,9 @@ namespace AgroScan.Controllers
         WHERE LOWER(dd.NomeArquivo) = @nome";
 
                 using var cmd = new SqlCommand(sql, conn);
-
                 cmd.Parameters.AddWithValue("@nome", nomeArquivo);
-
                 conn.Open();
-
                 using var reader = cmd.ExecuteReader();
-
                 if (!reader.Read())
                     return null;
 
@@ -140,6 +124,7 @@ namespace AgroScan.Controllers
                 return null;
             }
         }
+
         // ── Diagnóstico via multipart (Swagger) ──────────────────
 
         [HttpPost("diagnosticar-arquivo")]
@@ -184,15 +169,10 @@ namespace AgroScan.Controllers
             if (string.IsNullOrWhiteSpace(req.ImagemBase64))
                 return BadRequest(new { erro = "ImagemBase64 e obrigatorio." });
 
-            // ── MODO OFFLINE / DEMO ─────────────────────────────
             var demo = BuscarDiagnosticoDemo(req);
-
             if (demo != null)
-            {
                 return Ok(demo);
-            }
 
-            // ── IA REAL ─────────────────────────────────────────
             var (system, userText) = PromptService.MontarPromptDiagnostico(req);
 
             return await ChamarGemini(
@@ -205,6 +185,7 @@ namespace AgroScan.Controllers
                 HttpContext.Connection.RemoteIpAddress?.ToString() ?? ""
             );
         }
+
         // ── Identificação via multipart (Swagger) ────────────────
 
         [HttpPost("identificar-arquivo")]
@@ -247,6 +228,16 @@ namespace AgroScan.Controllers
             if (d == null) return BadRequest(new { erro = "Dados invalidos." });
             d.UsuarioId = UsuarioIdAtual;
 
+            // Foto: só aceita tamanho razoável (cliente já reduz para ~800px)
+            var img = d.ImagemBase64;
+            if (!string.IsNullOrWhiteSpace(img))
+            {
+                var c = img.IndexOf(',');
+                if (img.StartsWith("data:", StringComparison.OrdinalIgnoreCase) && c >= 0) img = img[(c + 1)..];
+                if (img.Length > 2_000_000) img = null;
+            }
+            else img = null;
+
             try
             {
                 using var conn = new SqlConnection(ConnStr);
@@ -256,10 +247,10 @@ namespace AgroScan.Controllers
          AgenteCausador, Confianca, GravidadeNivel, Gravidade, SintomasObservados,
          Tratamento, TratamentoEcologico, TratamentoQuimico, Prevencao,
          RiscoPropagacao, RiscoPropagacaoNivel, PlantasAfetadas, CondicoesFavoraveis,
-         TratamentoPassosJson)
+         TratamentoPassosJson, ImagemBase64)
     VALUES
         (@uid,@hid,@tipo,@doenca,@nc,@agente,@conf,@gnivel,@grav,@sint,
-         @trat,@treco,@trqui,@prev,@risco,@rnivel,@plantas,@cond,@passosJson)";
+         @trat,@treco,@trqui,@prev,@risco,@rnivel,@plantas,@cond,@passosJson,@img)";
 
                 using var cmd = new SqlCommand(sql, conn);
                 cmd.Parameters.AddWithValue("@uid", d.UsuarioId);
@@ -281,6 +272,7 @@ namespace AgroScan.Controllers
                 cmd.Parameters.AddWithValue("@plantas", d.PlantasAfetadas ?? "");
                 cmd.Parameters.AddWithValue("@cond", d.CondicoesFavoraveis ?? "");
                 cmd.Parameters.AddWithValue("@passosJson", (object?)d.TratamentoPassosJson ?? DBNull.Value);
+                cmd.Parameters.AddWithValue("@img", (object?)img ?? DBNull.Value);
                 conn.Open();
                 cmd.ExecuteNonQuery();
                 return Ok(new { mensagem = "Diagnostico salvo com sucesso!" });
@@ -391,12 +383,12 @@ namespace AgroScan.Controllers
             }
         }
 
-
         // ── Dashboard (visão geral) ────────────────────────────────
 
         [HttpGet("dashboard")]
-        public IActionResult Dashboard()
+        public IActionResult Dashboard([FromQuery] int dias = 30)
         {
+            if (dias < 7 || dias > 365) dias = 30;
             try
             {
                 using var conn = new SqlConnection(ConnStr);
@@ -456,12 +448,13 @@ namespace AgroScan.Controllers
                    SUM(CASE WHEN Gravidade = 'baixa' THEN 1 ELSE 0 END) AS Saudaveis,
                    SUM(CASE WHEN Gravidade IN ('media','alta') THEN 1 ELSE 0 END) AS Alertas
             FROM Diagnosticos
-            WHERE UsuarioId=@uid AND DataDiagnostico >= DATEADD(DAY,-6,CAST(GETDATE() AS DATE))
+            WHERE UsuarioId=@uid AND DataDiagnostico >= DATEADD(DAY,-(@dias-1),CAST(GETDATE() AS DATE))
             GROUP BY CAST(DataDiagnostico AS DATE)
             ORDER BY Dia";
                 using (var cmd = new SqlCommand(sqlSemana, conn))
                 {
                     cmd.Parameters.AddWithValue("@uid", UsuarioIdAtual);
+                    cmd.Parameters.AddWithValue("@dias", dias);
                     using var r = cmd.ExecuteReader();
                     while (r.Read())
                         semanal.Add(new
@@ -623,7 +616,6 @@ namespace AgroScan.Controllers
             return (Convert.ToBase64String(ms.ToArray()), mime, null);
         }
 
-
         private static string NormalizarMimeType(string mime)
         {
             mime = (mime ?? "image/jpeg").Trim().ToLowerInvariant();
@@ -764,6 +756,7 @@ namespace AgroScan.Controllers
                 generationConfig
             });
         }
+
         private static string NormalizarImagemBase64(string base64)
         {
             if (string.IsNullOrWhiteSpace(base64))
@@ -802,7 +795,6 @@ namespace AgroScan.Controllers
                 mimeType = NormalizarMimeType(mimeType);
 
                 var textoCompleto = $"{systemPrompt}\n\n{userText}";
-                // Chave vai no header (x-goog-api-key), nunca na URL, para não vazar em logs.
                 var url = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent";
 
                 const int maxTentativas = 3;
@@ -835,7 +827,6 @@ namespace AgroScan.Controllers
                         || resp.StatusCode == System.Net.HttpStatusCode.TooManyRequests
                         || (int)resp.StatusCode >= 500;
 
-                    // Com chave do usuário, 429 = limite dele: não adianta repetir.
                     if (chaveUsuario && resp.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
                         break;
 
@@ -862,7 +853,7 @@ namespace AgroScan.Controllers
                             && err.TryGetProperty("message", out var msg))
                             detalheErro = msg.GetString() ?? raw;
                     }
-                    catch { /* mantém raw */ }
+                    catch { }
 
                     if (chaveUsuario && (resp.StatusCode == System.Net.HttpStatusCode.Forbidden
                         || raw.Contains("API_KEY_INVALID") || raw.Contains("API key not valid")))

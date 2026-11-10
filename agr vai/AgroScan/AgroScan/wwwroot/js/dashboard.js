@@ -1,5 +1,4 @@
-﻿/* ── CONFIGURAÇÃO ──────────────────────────────────────────── */
-const API_BASE_URL = ""; // ex: "https://localhost:7123" se o front não for servido pelo mesmo host/porta da API
+const API_BASE_URL = "";
 
 async function fetchDashboardData(dias = 30) {
     const resp = await Auth.fetchAuth(`${API_BASE_URL}/api/Diagnostico/dashboard?dias=${dias}`);
@@ -7,13 +6,12 @@ async function fetchDashboardData(dias = 30) {
     return resp.json();
 }
 
-/* ── DADOS (preenchidos após o fetch) ─────────────────────── */
-let scansData = [];      // [{ d, saudaveis, alertas }]
-let rawSemanal = [];     // [{ dia: 'yyyy-MM-dd', saudaveis, alertas }] — cru, usado no heatmap
-let cultureData = [];    // [{ name, value, hex }]
-let severityData = [];   // [{ label, value }]
-let recentScans = [];    // [{ id, data, cultura, problema, severidade, confianca }]
-let recentScansFiltrados = []; // após busca do topbar
+let scansData = [];
+let rawSemanal = [];
+let cultureData = [];
+let severityData = [];
+let recentScans = [];
+let recentScansFiltrados = [];
 let kpisData = null;
 let alertasCriticosData = [];
 let currentDias = 30;
@@ -33,10 +31,22 @@ function mapearDadosApi(json) {
     kpisData = json.kpis;
     rawSemanal = json.semanal || [];
 
-    scansData = json.semanal.map(item => {
-        const data = new Date(item.dia + "T00:00:00");
-        return { d: DIAS_SEMANA[data.getDay()], saudaveis: item.saudaveis, alertas: item.alertas };
-    });
+    // Preenche TODOS os dias do período (zeros nos dias sem diagnóstico) para a linha aparecer.
+    const mapaSem = {};
+    rawSemanal.forEach(i => { mapaSem[i.dia] = i; });
+    let fim = new Date(); fim.setHours(0, 0, 0, 0);
+    rawSemanal.forEach(i => { const d = new Date(i.dia + "T00:00:00"); if (d > fim) fim = d; });
+    const p2 = n => String(n).padStart(2, "0");
+    scansData = [];
+    for (let i = currentDias - 1; i >= 0; i--) {
+        const dt = new Date(fim); dt.setDate(dt.getDate() - i);
+        const it = mapaSem[`${dt.getFullYear()}-${p2(dt.getMonth() + 1)}-${p2(dt.getDate())}`] || {};
+        scansData.push({
+            d: currentDias <= 7 ? DIAS_SEMANA[dt.getDay()] : `${p2(dt.getDate())}/${p2(dt.getMonth() + 1)}`,
+            saudaveis: it.saudaveis || 0,
+            alertas: it.alertas || 0
+        });
+    }
 
     cultureData = json.distribuicao.map((item, i) => ({
         name: item.cultura,
@@ -64,7 +74,6 @@ function mapearDadosApi(json) {
     alertasCriticosData = json.alertasCriticos;
 }
 
-/* ── PERÍODO ──────────────────────────────────────────────── */
 async function mudarPeriodo(dias) {
     currentDias = Number(dias);
     mostrarSkeletons();
@@ -103,7 +112,6 @@ function esconderSkeletonsGraficos() {
     });
 }
 
-/* ── EMPTY STATE ──────────────────────────────────────────── */
 function renderEmptyStateSeNecessario() {
     const existente = document.getElementById("dashEmptyState");
     if (existente) existente.remove();
@@ -121,7 +129,6 @@ function renderEmptyStateSeNecessario() {
     }
 }
 
-/* ── EXPORTAR PDF ─────────────────────────────────────────── */
 function exportarPdf() {
     if (!recentScans.length) { alert("Nenhum dado para exportar."); return; }
     if (!window.jspdf || !window.jspdf.jsPDF) {
@@ -136,7 +143,7 @@ function exportarPdf() {
     doc.setFontSize(10);
     doc.setTextColor(120);
     let nome = "";
-    try { nome = Auth.getNome() || ""; } catch (e) { /* sem nome */ }
+    try { nome = Auth.getNome() || ""; } catch (e) { }
     doc.text(`${nome ? "Produtor: " + nome + "  ·  " : ""}Gerado em: ${new Date().toLocaleString("pt-BR")}  ·  ${recentScans.length} registro(s)`, 14, 22);
     doc.autoTable({
         startY: 28,
@@ -150,7 +157,6 @@ function exportarPdf() {
     doc.save(`agroscan-dashboard-${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 
-/* ── BUSCA NO TOPBAR (filtra a tabela de recentes, client-side) ── */
 function filtrarTabelaRecentes(termo) {
     const q = (termo || "").toLowerCase().trim();
     recentScansFiltrados = !q
@@ -165,7 +171,6 @@ function filtrarTabelaRecentes(termo) {
     populateTable(recentScansFiltrados);
 }
 
-/* ── ORDENAÇÃO DA TABELA ──────────────────────────────────── */
 function ordenarTabela(chave) {
     if (sortState.key === chave) {
         sortState.dir *= -1;
@@ -204,7 +209,6 @@ function atualizarSetas() {
     if (el) el.classList.add(sortState.dir === 1 ? "asc" : "desc");
 }
 
-/* ── HEATMAP DE ATIVIDADE (estilo GitHub contributions) ───── */
 function renderHeatmap() {
     const grid = document.getElementById("heatmapGrid");
     if (!grid) return;
@@ -220,14 +224,13 @@ function renderHeatmap() {
     for (let i = janela - 1; i >= 0; i--) {
         const dt = new Date(hoje);
         dt.setDate(dt.getDate() - i);
-        const key = dt.toISOString().slice(0, 10);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, "0")}-${String(dt.getDate()).padStart(2, "0")}`;
         diasArr.push({ date: key, total: mapa[key] || 0, weekday: dt.getDay() });
     }
 
     const nivel = total => total === 0 ? 0 : total <= 2 ? 1 : total <= 4 ? 2 : 3;
 
     let html = "";
-    // preenche células vazias antes do primeiro dia para alinhar a semana (domingo=0 no topo)
     if (diasArr.length) {
         for (let i = 0; i < diasArr[0].weekday; i++) {
             html += `<span class="heatmap-cell level-0"></span>`;
@@ -242,19 +245,11 @@ function renderHeatmap() {
     grid.innerHTML = html;
 }
 
-/* ── PRÓXIMA AÇÃO RECOMENDADA ─────────────────────────────── */
-// Cruza alertas climáticos (previsão + hortaliças cadastradas), alertas
-// críticos recentes (histórico) e o catálogo de culturas pra sugerir
-// uma única ação concreta no topo do dashboard.
 function gerarRecomendacao(alertasClima, alertasCriticos, culturas) {
     if (alertasClima && alertasClima.length > 0) {
         const a = alertasClima[0];
-        let icon = "";
-        if (/geada/i.test(a.titulo)) icon = "";
-        else if (/chuva/i.test(a.titulo)) icon = "";
-        else if (/calor/i.test(a.titulo)) icon = "";
         return {
-            icon,
+            icon: "",
             texto: `${a.titulo}. ${a.subtitulo}`,
             ctaTexto: "Diagnosticar agora →",
             ctaHref: "diagnosticar.html",
@@ -299,31 +294,22 @@ function renderRecomendacao(rec) {
     card.style.display = "block";
 }
 
-// Recalcula com os dados climáticos já resolvidos (chamado após initClima/mudarPeriodo)
 let ultimoAlertasClima = [];
 function atualizarRecomendacao() {
     const rec = gerarRecomendacao(ultimoAlertasClima, alertasCriticosData, cultureData);
     renderRecomendacao(rec);
 }
 
-/* ── CLIMA REAL (via CEP do cadastro → ViaCEP → Open-Meteo) ──
-   Fluxo: pega o CEP salvo no login (Auth.getCep()) → ViaCEP
-   converte em cidade/UF → geocoding do Open-Meteo converte a
-   cidade em lat/lon → forecast do Open-Meteo traz o clima.
-   Nenhuma das APIs exige chave. */
 function setClimaAtualizadoTexto(msg) {
     const el = document.getElementById("climaAtualizado");
     if (el) el.textContent = msg;
 }
 
-// Deixa o subtítulo do card vermelho em caso de erro (CEP não encontrado,
-// inválido, etc.) ou volta à cor normal quando tudo certo.
 function setClimaAtualizadoErro(comErro) {
     const el = document.getElementById("climaAtualizado");
     if (el) el.style.color = comErro ? "#d15b5b" : "";
 }
 
-// Alterna entre o conteúdo normal do card e a mensagem de estado vazio.
 function setClimaEstadoVazio(mostrar) {
     const msg = document.getElementById("climaSemDados");
     const conteudo = document.getElementById("climaConteudo");
@@ -342,9 +328,6 @@ function setClimaIndisponivel(msg) {
     set("climaRiscoLabel", "—");
 }
 
-// Sigla UF → nome completo do estado, como retornado pelo campo "admin1"
-// da API de geocoding do Open-Meteo. Necessário pra achar a cidade certa
-// quando existem cidades com o mesmo nome em estados diferentes.
 const UF_PARA_ESTADO = {
     AC: "Acre", AL: "Alagoas", AP: "Amapá", AM: "Amazonas", BA: "Bahia",
     CE: "Ceará", DF: "Distrito Federal", ES: "Espírito Santo", GO: "Goiás",
@@ -359,8 +342,6 @@ function normalizar(str) {
     return (str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase().trim();
 }
 
-// fetch com timeout — evita que uma chamada travada deixe a busca de CEP
-// "carregando" pra sempre (ex: CEP inválido/rede lenta).
 async function fetchComTimeout(url, timeoutMs = 10000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -392,8 +373,6 @@ async function geocodeCep(cep) {
     const resultados = geoJson.results || [];
     if (resultados.length === 0) throw new Error("Cidade não encontrada no geocoding");
 
-    // Casa pelo nome completo do estado (evita pegar uma cidade homônima
-    // em outro estado, que era a causa da temperatura errada).
     const nomeEstado = normalizar(UF_PARA_ESTADO[uf]);
     const match = resultados.find(r => normalizar(r.admin1) === nomeEstado)
         || resultados.find(r => normalizar(r.name) === normalizar(localidade) && normalizar(r.admin1) === nomeEstado)
@@ -438,12 +417,11 @@ function populateClima(json, local) {
     populateForecastMini(json);
 }
 
-/* ── FORECAST MINI NO CARD DE CLIMA ──────────────────────── */
 function populateForecastMini(json) {
     const row = document.getElementById("climaForecastRow");
     if (!row || !json?.daily) return;
     const dias = ["Amanhã", "+2 dias", "+3 dias"];
-    const idx = [7, 8, 9]; // past_days=7 -> índice 7 é o próximo dia
+    const idx = [7, 8, 9];
     row.innerHTML = idx.map((i, k) => {
         const min = json.daily.temperature_2m_min[i];
         const max = json.daily.temperature_2m_max[i];
@@ -455,9 +433,6 @@ function populateForecastMini(json) {
     }).join("");
 }
 
-/* Retorna o JSON do clima (ou null em caso de falha) para uso posterior
-   no cálculo dos avisos climáticos. Se cepManual for informado, usa ele
-   em vez do Auth.getCep() — usado pelo campo de teste no dashboard. */
 async function initClima(cepManual) {
     const cep = cepManual || (typeof Auth !== "undefined" && typeof Auth.getCep === "function" ? Auth.getCep() : "");
     if (!cep) {
@@ -480,9 +455,6 @@ async function initClima(cepManual) {
     }
 }
 
-/* Botão de lápis abre/fecha o campo de CEP; valida o CEP em tempo real
-   (8 dígitos) e dá feedback de carregamento no botão Buscar enquanto
-   consulta ViaCEP + Open-Meteo. */
 function initCepManualInput() {
     const editBtn = document.getElementById("cepEditBtn");
     const editRow = document.getElementById("cepEditRow");
@@ -506,7 +478,6 @@ function initCepManualInput() {
         if (!incompleto && erro) erro.style.display = "none";
     };
 
-    // Máscara 99999-999 enquanto o usuário digita.
     input.addEventListener("input", () => {
         let v = input.value.replace(/\D/g, "").slice(0, 8);
         if (v.length > 5) v = `${v.slice(0, 5)}-${v.slice(5)}`;
@@ -547,10 +518,6 @@ function initCepManualInput() {
     input.addEventListener("keydown", e => { if (e.key === "Enter") buscar(); });
 }
 
-/* ── AVISOS CLIMÁTICOS ─────────────────────────────────────────
-   Cruza a previsão dos próximos dias com as hortaliças cadastradas
-   pelo usuário (cultureData, vindo do dashboard da API) para gerar
-   avisos de risco: geada, chuva forte e calor excessivo. */
 function computeAlertasClimaticos(weatherJson, culturas) {
     if (!weatherJson || !weatherJson.daily) return [];
 
@@ -593,12 +560,6 @@ function computeAlertasClimaticos(weatherJson, culturas) {
     return alertas;
 }
 
-/* ── NOTIFICAÇÕES ──────────────────────────────────────────
-   NOTA: agora tratadas por js/notifications.js (compartilhado
-   entre todas as páginas). As funções abaixo foram removidas
-   daqui para não duplicar/conflitar com o listener do notifyBtn.
-*/
-
 function isDark() {
     return document.documentElement.classList.contains("dark");
 }
@@ -616,7 +577,6 @@ function getChartColors() {
     };
 }
 
-/* ── POPULAR KPIs ──────────────────────────────────────────── */
 function populateKpis() {
     if (!kpisData) return;
 
@@ -646,7 +606,6 @@ function populateKpis() {
     setBadge("kpiConfiancaBadge", kpisData.confiancaMediaVariacaoPct);
 }
 
-/* ── POPULAR TABELA ────────────────────────────────────────── */
 const badgeClass = {
     Alta: "badge-high",
     Média: "badge-medium",
@@ -678,7 +637,6 @@ function populateTable(lista) {
     });
 }
 
-/* ── POPULAR LEGENDA DO PIE ────────────────────────────────── */
 function populatePieLegend() {
     const pieLegend = document.getElementById("pieLegend");
     if (!pieLegend) return;
@@ -696,7 +654,6 @@ function populatePieLegend() {
     });
 }
 
-/* ── POPULAR ALERTAS CRÍTICOS ─────────────────────────────── */
 function populateAlertasCriticos(lista) {
     const panel = document.getElementById("alertasCriticosPanel");
     if (!panel) return;
@@ -723,10 +680,11 @@ function populateAlertasCriticos(lista) {
     </div>`).join("");
 }
 
-/* ── GRÁFICOS ──────────────────────────────────────────────── */
 let areaChart, pieChart, barChart;
 
 function buildCharts() {
+    if (typeof Chart === "undefined" || !document.getElementById("areaChart")
+        || !document.getElementById("pieChart") || !document.getElementById("barChart")) return;
     const c = getChartColors();
 
     Chart.defaults.font.family = "'DM Sans', sans-serif";
@@ -750,6 +708,8 @@ function buildCharts() {
     gradAlert.addColorStop(0, c.chart4 + "59");
     gradAlert.addColorStop(1, c.chart4 + "00");
 
+    const muitosPontos = scansData.length > 14;
+
     areaChart = new Chart(aCtx, {
         type: "line",
         data: {
@@ -762,8 +722,9 @@ function buildCharts() {
                     backgroundColor: gradSaud,
                     borderWidth: 2,
                     fill: true,
-                    tension: .4,
-                    pointRadius: 3,
+                    tension: .35,
+                    pointRadius: muitosPontos ? 0 : 3,
+                    pointHoverRadius: 4,
                     pointBackgroundColor: c.primary,
                 },
                 {
@@ -773,8 +734,9 @@ function buildCharts() {
                     backgroundColor: gradAlert,
                     borderWidth: 2,
                     fill: true,
-                    tension: .4,
-                    pointRadius: 3,
+                    tension: .35,
+                    pointRadius: muitosPontos ? 0 : 3,
+                    pointHoverRadius: 4,
                     pointBackgroundColor: c.chart4,
                 },
             ],
@@ -782,10 +744,11 @@ function buildCharts() {
         options: {
             responsive: true,
             maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
             plugins: { legend: { display: false }, tooltip: tooltipDefaults },
             scales: {
-                x: { grid: { display: false }, ticks: { color: c.tick }, border: { display: false } },
-                y: { grid: { color: c.gridLine }, ticks: { color: c.tick, stepSize: 1 }, border: { display: false }, beginAtZero: true },
+                x: { grid: { display: false }, ticks: { color: c.tick, maxTicksLimit: 8, maxRotation: 0 }, border: { display: false } },
+                y: { grid: { color: c.gridLine }, ticks: { color: c.tick, stepSize: 1, precision: 0 }, border: { display: false }, beginAtZero: true, suggestedMax: 3 },
             },
         },
     });
@@ -851,7 +814,6 @@ function destroyCharts() {
     [areaChart, pieChart, barChart].forEach(c => c && c.destroy());
 }
 
-/* ── SIDEBAR MOBILE ────────────────────────────────────────── */
 function initSidebar() {
     const menuBtn = document.getElementById("menuBtn");
     const sidebar = document.getElementById("sidebar");
@@ -869,8 +831,6 @@ function initSidebar() {
     });
 }
 
-/* ── Redesenha os gráficos quando o tema muda em QUALQUER aba
-   (theme.js dispara isso via evento 'storage'; aqui só escutamos) */
 window.addEventListener("storage", e => {
     if (e.key === "as_theme" && areaChart) {
         destroyCharts();
@@ -878,7 +838,6 @@ window.addEventListener("storage", e => {
     }
 });
 
-/* ── INIT ──────────────────────────────────────────────────── */
 document.addEventListener("DOMContentLoaded", async () => {
     initSidebar();
     initCepManualInput();
@@ -887,7 +846,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("nomeUsuario").textContent = nome;
     document.getElementById("avatarLetra").textContent = nome.charAt(0).toUpperCase();
 
-    // Dados do dashboard e clima podem ser buscados em paralelo.
     const [, weatherJson] = await Promise.all([
         fetchDashboardData(currentDias)
             .then(json => { mapearDadosApi(json); })
@@ -907,9 +865,6 @@ document.addEventListener("DOMContentLoaded", async () => {
     buildCharts();
 });
 
-// ── INSTALAÇÃO PWA ────────────────────────────────────────────
-// Captura o evento nativo do navegador e só mostra o botão quando
-// a instalação realmente está disponível (evita botão "morto").
 let eventoInstalacaoPwa = null;
 
 window.addEventListener('beforeinstallprompt', (e) => {
@@ -932,8 +887,7 @@ async function instalarPwa() {
     eventoInstalacaoPwa = null;
     document.getElementById('btnInstalarPwa').style.display = 'none';
 }
-// Força o Chart.js a recalcular o tamanho depois de qualquer troca de
-// visibilidade/layout do container (corrige o gráfico "sumindo").
+
 const chartWraps = document.querySelectorAll('.chart-canvas-wrap, [style*="height:200px"]');
 if (window.ResizeObserver && chartWraps.length) {
     const ro = new ResizeObserver(() => {

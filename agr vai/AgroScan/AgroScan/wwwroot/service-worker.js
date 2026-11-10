@@ -1,57 +1,37 @@
-﻿// AgroScan Service Worker — cache de shell estático para abrir rápido
-// mesmo com conexão ruim no campo. A análise por IA sempre exige rede
-// (não dá pra rodar Gemini offline), então não é cacheada.
-const CACHE_NAME = 'agroscan-shell-v3';
-const SHELL_FILES = [
-    '/dashboard.html',
-    '/diagnosticar.html',
-    '/identificar.html',
-    '/historico.html',
-    '/hortalicas.html',
-    '/login.html',
-    '/css/dashboard.css',
-    '/css/diagnosticar.css',
-    '/css/identificar.css',
-    '/css/historico.css',
-    '/css/hortalicas.css',
-    '/css/tokens.css',
-    '/css/logout-modal.css',
-    '/css/ux.css',
-    '/js/ui.js',
-    '/js/Auth.js',
-    '/js/theme.js',
-    '/js/notifications.js',
-    '/js/perfil.js',
-    '/js/logout-modal.js',
-    '/manifest.json'
-];
+﻿// AgroScan Service Worker — network-first (sempre código novo; cache só como fallback offline)
+const CACHE_NAME = 'agroscan-shell-v4';
 
-self.addEventListener('install', event => {
-    event.waitUntil(
-        caches.open(CACHE_NAME).then(cache => cache.addAll(SHELL_FILES)).catch(() => { })
-    );
-    self.skipWaiting();
-});
+self.addEventListener('install', () => { self.skipWaiting(); });
 
 self.addEventListener('activate', event => {
     event.waitUntil(
-        caches.keys().then(keys =>
-            Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-        )
+        caches.keys()
+            .then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+            .then(() => self.clients.claim())
     );
-    self.clients.claim();
 });
 
 self.addEventListener('fetch', event => {
-    const url = new URL(event.request.url);
+    const req = event.request;
+    const url = new URL(req.url);
 
-    // Nunca cacheia chamadas de API — precisam sempre de dado fresco/rede.
+    if (req.method !== 'GET') return;
+    if (url.origin !== self.location.origin) return;
     if (url.pathname.startsWith('/api/')) return;
+    if (url.pathname.includes('browserLink') || url.pathname.startsWith('/_')) return;
 
     event.respondWith(
-        caches.match(event.request).then(cached => {
-            if (cached) return cached;
-            return fetch(event.request).catch(() => cached);
-        })
+        fetch(req)
+            .then(resp => {
+                if (resp && resp.ok) {
+                    const copia = resp.clone();
+                    caches.open(CACHE_NAME).then(c => c.put(req, copia)).catch(() => { });
+                }
+                return resp;
+            })
+            .catch(async () => {
+                const cached = await caches.match(req);
+                return cached || new Response('Sem conexão.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+            })
     );
 });
