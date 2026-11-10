@@ -29,7 +29,7 @@ namespace AgroScan.Controllers
         {
             var l = new List<object>();
             using var conn = new SqlConnection(Cs); conn.Open();
-            using var c = new SqlCommand("SELECT HortalicaId, MAX(DiagnosticoId) FROM Diagnosticos WHERE UsuarioId=@u AND StatusTratamento='em_andamento' AND HortalicaId IS NOT NULL GROUP BY HortalicaId", conn);
+            using var c = new SqlCommand("SELECT HortalicaId, MAX(DiagnosticoId) FROM Diagnosticos WHERE UsuarioId=@u AND ISNULL(StatusTratamento,'') <> 'curada' AND HortalicaId IS NOT NULL GROUP BY HortalicaId", conn);
             c.Parameters.AddWithValue("@u", Uid);
             using var r = c.ExecuteReader();
             while (r.Read()) l.Add(new { hortalicaId = (int)r[0], diagnosticoId = (int)r[1] });

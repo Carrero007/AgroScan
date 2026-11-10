@@ -467,12 +467,12 @@ namespace AgroScan.Controllers
 
                 var distribuicao = new List<object>();
                 const string sqlCultura = @"
-            SELECT ISNULL(h.NomePopular, 'Não identificado') AS Cultura, COUNT(*) AS Total
-            FROM Diagnosticos d
-            LEFT JOIN Hortalicas h ON h.HortalicaId = d.HortalicaId
-            WHERE d.UsuarioId=@uid
-            GROUP BY h.NomePopular
-            ORDER BY Total DESC";
+    SELECT ISNULL(h.NomePopular, h.NomeCientifico) AS Cultura, COUNT(*) AS Total
+    FROM Diagnosticos d
+    INNER JOIN Hortalicas h ON h.HortalicaId = d.HortalicaId
+    WHERE d.UsuarioId=@uid
+    GROUP BY ISNULL(h.NomePopular, h.NomeCientifico)
+    ORDER BY Total DESC";
                 using (var cmd = new SqlCommand(sqlCultura, conn))
                 {
                     cmd.Parameters.AddWithValue("@uid", UsuarioIdAtual);

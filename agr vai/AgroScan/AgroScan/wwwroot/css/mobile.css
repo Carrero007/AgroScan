@@ -36,3 +36,23 @@ main,.page-body{padding-bottom:96px!important}
 .r-doenca{font-size:19px}
 .card-header,.card-body{padding-left:16px;padding-right:16px}
 }
+@media(max-width:700px) {
+    .topbar > .topbar-actions {
+        margin-left: auto
+    }
+
+    .topbar-actions .btn-primary.btn-diag-top {
+        font-size: 15px;
+        gap: 6px;
+        padding: 0 14px;
+        min-width: 0
+    }
+
+        .topbar-actions .btn-primary.btn-diag-top svg {
+            display: none
+        }
+
+    .topbar-actions > .topbar-actions > a {
+        order: 9
+    }
+}

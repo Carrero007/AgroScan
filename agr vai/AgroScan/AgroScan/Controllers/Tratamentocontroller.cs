@@ -135,7 +135,7 @@ namespace AgroScan.Controllers
             // (o produtor começou a agir ao marcar a primeira etapa).
             const string sqlIniciar = @"
                 UPDATE Diagnosticos
-                SET StatusTratamento = CASE WHEN StatusTratamento = 'nao_iniciado' THEN 'em_andamento' ELSE StatusTratamento END,
+                SET StatusTratamento = CASE WHEN StatusTratamento IN ('nao_iniciado','nao iniciado') THEN 'em_andamento' ELSE StatusTratamento END,
                     DataInicioTratamento = ISNULL(DataInicioTratamento, GETDATE())
                 WHERE DiagnosticoId = @id";
             using (var cmdIniciar = new SqlCommand(sqlIniciar, conn))

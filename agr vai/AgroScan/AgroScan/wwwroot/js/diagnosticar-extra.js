@@ -4,15 +4,12 @@
   document.getElementById('uploadZone')?.parentElement?.insertAdjacentHTML('afterbegin', '<ul class="foto-dicas"><li>Use luz natural, sem sombra forte.</li><li>Foque na parte afetada (folha, caule ou fruto).</li><li>Uma folha por foto, bem nítida e sem zoom borrado.</li></ul>');
   const prev = document.getElementById('previewImg');
   prev.alt = 'Pré-visualização da foto da planta';
-  const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn-outline'; bt.style.cssText = 'display:none;margin-top:10px;width:100%'; bt.textContent = 'Remover / trocar foto';
-  prev.after(bt);
-  prev.addEventListener('load', () => bt.style.display = 'block');
-  bt.onclick = () => {
-    imagemBase64 = null; nomeArquivo = null; prev.removeAttribute('src'); prev.style.display = 'none'; bt.style.display = 'none';
-    ['.upload-icon', '.upload-label', '.upload-hint'].forEach(s => { const e = zona.querySelector(s); if (e) e.style.display = ''; });
-    document.getElementById('inputImagem').value = ''; document.getElementById('btnAnalisar').disabled = true;
-    atualizarQualidade(); UI.toast('Foto removida. Escolha outra.', 'info');
-  };
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'btn-outline'; bt.style.cssText = 'display:none;margin-top:10px;width:100%'; bt.textContent = 'Trocar foto';
+    prev.after(bt);
+    const dicas = document.querySelector('.foto-dicas');
+    const mostrar = () => { if (!prev.getAttribute('src')) return; zona.style.display = 'none'; if (dicas) dicas.style.display = 'none'; bt.style.display = 'block'; };
+    prev.addEventListener('load', mostrar); mostrar();
+    bt.onclick = () => document.getElementById('inputImagem').click();
   const orig = window.diagnosticar; let rodando = false;
   window.diagnosticar = async function () {
     if (rodando) return;
