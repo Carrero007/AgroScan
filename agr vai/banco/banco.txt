@@ -153,12 +153,14 @@ CREATE TABLE dbo.TratamentoFotos(
  DataFoto DATETIME NOT NULL DEFAULT GETDATE(),
  CONSTRAINT FK_TF_Diag FOREIGN KEY(DiagnosticoId) REFERENCES dbo.Diagnosticos(DiagnosticoId) ON DELETE CASCADE);
 IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE name='IX_TF_Diag') CREATE INDEX IX_TF_Diag ON dbo.TratamentoFotos(DiagnosticoId);
-
 GO
 
 IF COL_LENGTH('dbo.Hortalicas','ImagemArquivo') IS NULL ALTER TABLE dbo.Hortalicas ADD ImagemArquivo VARCHAR(100) NULL;
 IF COL_LENGTH('dbo.Hortalicas','ImagemMime') IS NULL ALTER TABLE dbo.Hortalicas ADD ImagemMime VARCHAR(30) NULL;
+GO
 
+IF COL_LENGTH('dbo.Hortalicas','ImagemDados') IS NULL ALTER TABLE dbo.Hortalicas ADD ImagemDados VARBINARY(MAX) NULL;
+IF COL_LENGTH('dbo.TratamentoFotos','Dados') IS NULL ALTER TABLE dbo.TratamentoFotos ADD Dados VARBINARY(MAX) NULL;
 GO
 
 
