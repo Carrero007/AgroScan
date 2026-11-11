@@ -334,7 +334,7 @@ async function salvarEdicaoHortalica() {
 async function excluirHortalica(idx) {
     const h = window._listaAtual[idx];
     if (!h) return;
-    if (!confirm(`Excluir "${h.nome}" do catálogo? Esta ação não pode ser desfeita.`)) return;
+    if (!await UI.confirm({ title: 'Excluir hortaliça?', description: `"${h.nome}" será removida do catálogo. Esta ação não pode ser desfeita.`, confirmText: 'Excluir', danger: true })) return;
     try {
         const resp = await Auth.fetchAuth(`/api/hortalicas/${h.id}`, { method: 'DELETE' });
         if (resp.ok) { await carregarAPI(); filtrar(); }

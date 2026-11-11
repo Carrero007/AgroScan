@@ -11,6 +11,7 @@
     function switchTo(target) {
         main.classList.toggle('right-panel-active', target === 'cadastro');
         document.title = target === 'cadastro' ? 'AgroScan · Criar Conta' : 'AgroScan · Entrar';
+        window.scrollTo({ top: 0 });
     }
     toCad.addEventListener('click', () => switchTo('cadastro'));
     toLogin.addEventListener('click', () => switchTo('login'));

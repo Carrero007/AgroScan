@@ -24,3 +24,4 @@
   });
 })();
 var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'css/mobile.css'; document.head.appendChild(l); var s = document.createElement('script'); s.src = 'js/mobile.js'; document.head.appendChild(s);
+if (!document.querySelector('script[src$="prompt-modal.js"]')) { var pm = document.createElement('script'); pm.src = 'js/prompt-modal.js'; document.head.appendChild(pm); }

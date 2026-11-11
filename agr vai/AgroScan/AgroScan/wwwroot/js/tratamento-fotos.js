@@ -65,8 +65,9 @@
       if (!r.ok) return UI.toast(d.erro || 'Falha ao enviar a foto.', 'erro');
       feArq.value = ''; feLeg.value = ''; UI.toast('Foto registrada.', 'ok'); await carregar();
     }, 'Enviando...');
-    s.addEventListener('click', e => {
-      const b = e.target.closest('.fe-del'); if (!b || !confirm('Excluir esta foto?')) return;
+      s.addEventListener('click', async e => {
+          const b = e.target.closest('.fe-del'); if (!b) return;
+          if (!await UI.confirm({ title: 'Excluir foto?', description: 'Esta foto será removida do acompanhamento.', confirmText: 'Excluir', danger: true })) return;
       UI.busy(b, async () => {
         const r = await Auth.fetchAuth('/api/tratamento/foto/' + b.dataset.id, { method: 'DELETE' });
         if (r.ok) { urls.delete(+b.dataset.id); await carregar(); } else UI.toast('Não foi possível excluir.', 'erro');

@@ -174,7 +174,7 @@ async function alternarEtapa(etapaId, novoValor) {
 }
 
 async function marcarCurada() {
-    if (!confirm('Confirmar que a hortaliça foi curada? Isso encerra o acompanhamento deste tratamento.')) return;
+    if (!await UI.confirm({ title: 'Marcar como curada?', description: 'Isso encerra o acompanhamento deste tratamento. Você pode reabrir depois.', confirmText: 'Marcar como curada' })) return;
     try {
         await Auth.fetchAuth(`/api/tratamento/${estadoAtual.diagnosticoId}/concluir`, { method: 'POST' });
         carregar(estadoAtual.diagnosticoId);
@@ -260,10 +260,15 @@ async function exportarTratamentoPDF() {
     }
 }
 
-// ── ENVIAR POR E-MAIL / WHATSAPP (reaproveita RelatorioController) ──
 async function enviarTratamentoEmail() {
-    const email = prompt('Digite o e-mail para envio do relatório:');
-    if (!email || !email.includes('@')) return;
+    const email = await UI.ask({
+        title: 'Enviar por e-mail',
+        description: 'O relatório será enviado em PDF para o endereço abaixo.',
+        label: 'E-mail de destino', placeholder: 'nome@exemplo.com',
+        type: 'email', inputmode: 'email', enterkeyhint: 'send', confirmText: 'Enviar',
+        validate: v => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Informe um e-mail válido.'
+    });
+    if (!email) return;
     const btn = document.getElementById('btnTratEmail');
     const htmlOriginal = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Enviando...'; }
@@ -279,14 +284,30 @@ async function enviarTratamentoEmail() {
 }
 
 async function enviarTratamentoWhatsapp() {
-    const numero = prompt('Número do WhatsApp (com DDD e código do país, só números — ex: 5511999998888). Deixe em branco para escolher o contato na hora:');
+    const numero = await UI.ask({
+        title: 'Enviar por WhatsApp',
+        description: 'Informe o número com DDD (opcional). Em branco, você escolhe o contato no WhatsApp.',
+        label: 'Número do WhatsApp', placeholder: '(11) 99999-8888',
+        type: 'tel', inputmode: 'numeric', enterkeyhint: 'go', confirmText: 'Continuar',
+        mask: v => {
+            const d = v.replace(/\D/g, '').slice(0, 13);
+            if (d.length <= 2) return d;
+            if (d.length <= 7) return `(${d.slice(0, 2)}) ${d.slice(2)}`;
+            return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+        },
+        validate: v => { const n = v.replace(/\D/g, ''); return !n || (n.length >= 10 && n.length <= 11) ? '' : 'Informe DDD + número (10 ou 11 dígitos).'; }
+    });
+    if (numero === null) return;
+    // API espera formato internacional: acrescenta 55 (Brasil)
+    const dig = numero.replace(/\D/g, '');
+    const numeroApi = dig ? '55' + dig : null;
     const btn = document.getElementById('btnTratWhats');
     const htmlOriginal = btn ? btn.innerHTML : '';
     if (btn) { btn.disabled = true; btn.textContent = 'Gerando...'; }
     try {
         const resp = await Auth.fetchAuth('/api/relatorio/link-whatsapp', {
             method: 'POST',
-            body: JSON.stringify({ diagnosticoId: estadoAtual.diagnosticoId, numeroWhatsapp: numero || null })
+            body: JSON.stringify({ diagnosticoId: estadoAtual.diagnosticoId, numeroWhatsapp: numeroApi })
         });
         const data = await resp.json();
         if (resp.ok && data.linkWhatsapp) window.open(data.linkWhatsapp, '_blank');

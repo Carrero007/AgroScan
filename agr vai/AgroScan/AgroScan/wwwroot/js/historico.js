@@ -299,8 +299,14 @@ async function exportarDiagnosticoPDF() {
 async function enviarDiagnosticoEmail() {
     const d = window._diagnosticoModalAtual;
     if (!d) return;
-    const email = prompt('Digite o e-mail para envio do relatório:');
-    if (!email || !email.includes('@')) return;
+    const email = await UI.ask({
+        title: 'Enviar por e-mail',
+        description: 'O relatório será enviado em PDF para o endereço abaixo.',
+        label: 'E-mail de destino', placeholder: 'nome@exemplo.com',
+        type: 'email', inputmode: 'email', enterkeyhint: 'send', confirmText: 'Enviar',
+        validate: v => /^\S+@\S+\.\S+$/.test(v) ? '' : 'Informe um e-mail válido.'
+    });
+    if (!email) return;
 
     const btn = document.getElementById('btnEnviarEmail');
     const htmlOriginal = btn ? btn.innerHTML : '';
@@ -323,7 +329,22 @@ async function enviarDiagnosticoEmail() {
 async function enviarDiagnosticoWhatsapp() {
     const d = window._diagnosticoModalAtual;
     if (!d) return;
-    const numero = prompt('Número do WhatsApp (com DDD e código do país, só números — ex: 5511999998888). Deixe em branco para escolher o contato na hora:');
+    const numero = await UI.ask({
+        title: 'Enviar por WhatsApp',
+        description: 'Informe o número com DDD (opcional). Em branco, você escolhe o contato no WhatsApp.',
+        label: 'Número do WhatsApp', placeholder: '(11) 99999-8888',
+        type: 'tel', inputmode: 'numeric', enterkeyhint: 'go', confirmText: 'Continuar',
+        mask: v => {
+            const n = v.replace(/\D/g, '').slice(0, 11);
+            if (n.length <= 2) return n;
+            if (n.length <= 7) return `(${n.slice(0, 2)}) ${n.slice(2)}`;
+            return `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}`;
+        },
+        validate: v => { const n = v.replace(/\D/g, ''); return !n || n.length === 10 || n.length === 11 ? '' : 'Informe DDD + número (10 ou 11 dígitos).'; }
+    });
+    if (numero === null) return;
+    const dig = numero.replace(/\D/g, '');
+    const numeroApi = dig ? '55' + dig : null;
 
     const btn = document.getElementById('btnEnviarWhatsapp');
     const htmlOriginal = btn ? btn.innerHTML : '';
@@ -331,7 +352,7 @@ async function enviarDiagnosticoWhatsapp() {
     try {
         const resp = await Auth.fetchAuth('/api/relatorio/link-whatsapp', {
             method: 'POST',
-            body: JSON.stringify({ diagnosticoId: d.diagnosticoId, numeroWhatsapp: numero || null })
+            body: JSON.stringify({ diagnosticoId: d.diagnosticoId, numeroWhatsapp: numeroApi })
         });
         const data = await resp.json();
         if (resp.ok && data.linkWhatsapp) window.open(data.linkWhatsapp, '_blank');

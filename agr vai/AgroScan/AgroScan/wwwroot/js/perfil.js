@@ -75,7 +75,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     btnKeyRemover.addEventListener('click', async () => {
-        if (!confirm('Remover sua chave de API?')) return;
+        if (!await UI.confirm({ title: 'Remover chave de API?', description: 'A IA deixará de usar sua chave até você cadastrar outra.', confirmText: 'Remover', danger: true })) return;
         try {
             await Auth.fetchAuth('/api/usuario/gemini-key', { method: 'DELETE' });
             await carregarStatusChave();

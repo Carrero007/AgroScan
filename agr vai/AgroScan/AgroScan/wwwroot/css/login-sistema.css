@@ -1,0 +1,177 @@
+﻿/* login-sistema.css — alinha login/cadastro ao visual interno. Carregar POR ÚLTIMO. */
+:root {
+    --bg: #f5f0e8;
+    --paper: #faf7f2;
+    --paper-dim: #ede8df;
+    --ink: #2a2a24;
+    --ink-soft: #5e5648;
+    --ink-faint: #8a8272;
+    --line: #ddd8ce;
+    --line-strong: #cfc9ba;
+    --panel-deep: #ede8df;
+    --panel-mid: #ede8df;
+    --panel-edge: #ede8df;
+    --panel-glow: #5a8a6a;
+    --panel-text: #2a2a24;
+    --panel-text-dim: #5e5648;
+    --ok: #5a8a6a;
+    --ok-bg: #e3ece5;
+    --danger: #b85a4a;
+    --danger-bg: #f4e3df;
+    --r-lg: 14px;
+    --r-md: 10px;
+    --r-sm: 8px;
+}
+
+.dark {
+    --bg: #0a0a0a;
+    --paper: #111;
+    --paper-dim: #1a1a1a;
+    --ink: #e8e8e8;
+    --ink-soft: #9a9a9a;
+    --ink-faint: #666;
+    --line: rgba(255,255,255,.1);
+    --line-strong: rgba(255,255,255,.16);
+    --panel-deep: #080808;
+    --panel-mid: #080808;
+    --panel-edge: #080808;
+    --panel-glow: #4a7a58;
+    --panel-text: #e8e8e8;
+    --panel-text-dim: #9a9a9a;
+    --ok: #4a7a58;
+    --ok-bg: rgba(74,122,88,.16);
+    --danger: #c05040;
+    --danger-bg: rgba(192,80,64,.16);
+}
+
+body, button, input {
+    font-family: 'DM Sans',system-ui,sans-serif
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink)
+}
+
+.bname, .vs-heading, .form-container h1 {
+    font-family: 'DM Sans',system-ui,sans-serif;
+    font-weight: 700;
+    letter-spacing: -.02em
+}
+
+.bname {
+    color: var(--ink);
+    text-shadow: none
+}
+
+/* card plano */
+.main {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    box-shadow: none
+}
+
+.eyebrow, .ov-eyebrow {
+    font-size: 13px;
+    letter-spacing: .1em;
+    color: var(--ok)
+}
+
+/* campos */
+input[type="text"], input[type="password"], .iw {
+    background: var(--paper-dim);
+    border-color: var(--line-strong);
+    color: var(--ink)
+}
+
+    .iw input {
+        background: transparent
+    }
+
+input:disabled {
+    background: var(--paper-dim);
+    color: var(--ink-faint)
+}
+
+input:focus, .iw:focus-within {
+    border-color: var(--ok);
+    box-shadow: 0 0 0 3px color-mix(in oklch,var(--ok) 20%,transparent)
+}
+
+.peek:hover {
+    background: var(--line)
+}
+
+/* botões */
+.btn {
+    background: var(--ok);
+    color: #f5f0e8;
+    font-weight: 600;
+    letter-spacing: 0;
+    box-shadow: none
+}
+
+    .btn:hover {
+        background: var(--ok);
+        opacity: .9;
+        box-shadow: none
+    }
+
+    .btn.ghost {
+        background: transparent;
+        color: var(--ink);
+        border: 1px solid var(--line-strong)
+    }
+
+        .btn.ghost:hover {
+            background: var(--line);
+            opacity: 1
+        }
+
+/* painel lateral (desktop): plano, sem efeitos */
+.overlay {
+    background: var(--panel-deep);
+    border-left: 1px solid var(--line)
+}
+
+.vs-grid, .vs-glow, .reticle, .scan-readout {
+    display: none
+}
+
+.vs-dot {
+    animation: none;
+    box-shadow: none
+}
+
+.mascot-frame {
+    animation: none
+}
+
+.mascot-img {
+    filter: none
+}
+
+.vs-heading em {
+    color: var(--ok)
+}
+
+/* mobile */
+@media(max-width:900px) {
+    .main {
+        border-radius: 18px 18px 0 0;
+        border-width: 1px 0 0;
+        box-shadow: none
+    }
+
+    .m-hero img {
+        filter: none
+    }
+
+    .btn {
+        border-radius: var(--r-md)
+    }
+
+    .mobile-switch {
+        border-top-color: var(--line)
+    }
+}

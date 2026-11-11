@@ -1,31 +1,401 @@
-/* mobile-publico.css — landing (index.html) e login (login.html). Carregar por último. */
-html{scroll-padding-top:4.5rem}
-.forgot{display:none} /* link sem função (href="#") */
-.peek{width:44px!important;height:44px!important;right:0!important}
-@media(max-width:700px){
- .animate-float,.rec-card{animation:none!important}
- .btn-primary,.btn-ghost-fancy{min-height:48px;justify-content:center}
- .acc-trigger{min-height:56px}
- .mobile-menu-content a{min-height:48px;display:flex;align-items:center}
- .section-header{margin-bottom:2rem}
- .stat-num{font-size:2.25rem}
- .device-anim-wrap{height:15rem}
- .footer-grid{grid-template-columns:1fr 1fr}
+/* mobile-publico.css — index.html e login.html. Carregar depois de index.css/login.css. */
+html {
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%
 }
-/* login: layout empilhado também em tablets (<=900px), sem o card escalado */
-@media(max-width:900px){
- .main{transform:none!important;margin-bottom:0!important;width:min(100%,520px);min-width:0;height:auto;min-height:0;border-radius:var(--r-md)}
- .stage{padding:14px 12px 12px}
- .form-container{position:relative;width:100%;height:auto;transition:none}
- .form-container form{padding:32px 22px;max-height:none}
- .cadastro-container{display:none}
- .main.right-panel-active .cadastro-container{display:flex;transform:none;opacity:1}
- .main.right-panel-active .login-container{display:none}
- .overlay-container{display:none}
- .row2{grid-template-columns:1fr;gap:0}.row2 .field{margin-bottom:16px}
- .subtitle{max-width:none}
- .mobile-switch{display:block;margin-top:20px;font-size:15.5px;color:var(--ink-soft)}
- .mobile-switch a{display:inline-block;padding:10px 4px;color:var(--ok);font-weight:700;text-decoration:underline;cursor:pointer}
- input[type=text],input[type=password]{height:52px}
- .btn{height:54px}
+
+* {
+    -webkit-tap-highlight-color: transparent
+}
+
+a, button, input, select {
+    touch-action: manipulation
+}
+
+.forgot {
+    display: none
+}
+
+.peek {
+    width: 44px !important;
+    height: 44px !important;
+    right: 0 !important
+}
+
+.m-hero, .m-cta-bar {
+    display: none
+}
+
+/* ═════════ LOGIN / CADASTRO — estilo app (bottom sheet) ═════════ */
+@media(max-width:900px) {
+    .brand {
+        margin-top: calc(env(safe-area-inset-top) + 18px)
+    }
+
+    .bname {
+        font-size: 1.5rem
+    }
+
+    .m-hero {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+        max-width: 520px;
+        padding: 14px 24px 22px;
+        color: var(--panel-text)
+    }
+
+        .m-hero img {
+            width: 76px;
+            height: 76px;
+            object-fit: contain;
+            flex-shrink: 0;
+            filter: drop-shadow(0 8px 14px rgba(0,0,0,.35))
+        }
+
+        .m-hero p {
+            font-size: 15px;
+            line-height: 1.45;
+            color: var(--panel-text-dim)
+        }
+
+        .m-hero strong {
+            display: block;
+            font-size: 18px;
+            line-height: 1.25;
+            color: var(--panel-text);
+            margin-bottom: 2px
+        }
+
+    body:has(input:focus) .m-hero {
+        display: none
+    }
+
+    .stage {
+        flex: 1;
+        display: flex;
+        align-items: stretch;
+        width: 100%;
+        padding: 0
+    }
+
+    .main {
+        transform: none !important;
+        margin: 0 auto !important;
+        width: 100%;
+        max-width: 520px;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        border-radius: 28px 28px 0 0;
+        box-shadow: 0 -12px 40px rgba(0,0,0,.35);
+        padding-bottom: env(safe-area-inset-bottom)
+    }
+
+    .form-container {
+        position: relative;
+        width: 100%;
+        height: auto;
+        transition: none;
+        align-items: flex-start
+    }
+
+        .form-container form {
+            padding: 28px 22px 32px;
+            max-height: none;
+            overflow: visible
+        }
+
+    .cadastro-container {
+        display: none
+    }
+
+    .main.right-panel-active .cadastro-container {
+        display: flex;
+        transform: none;
+        opacity: 1;
+        animation: none
+    }
+
+    .main.right-panel-active .login-container {
+        display: none
+    }
+
+    .overlay-container {
+        display: none
+    }
+
+    .foot-note {
+        display: none
+    }
+
+    .main:not(.right-panel-active) .login-container form,
+    .main.right-panel-active .cadastro-container form {
+        animation: formIn .35s var(--ease) both
+    }
+
+    @keyframes formIn {
+        from {
+            opacity: 0;
+            transform: translateY(14px)
+        }
+
+        to {
+            opacity: 1;
+            transform: none
+        }
+    }
+
+    .form-container h1 {
+        font-size: 26px
+    }
+
+    .subtitle {
+        max-width: none;
+        margin-bottom: 22px
+    }
+
+    .row2 {
+        grid-template-columns: 1fr;
+        gap: 0
+    }
+
+        .row2 .field {
+            margin-bottom: 16px
+        }
+
+    input[type=text], input[type=password] {
+        height: 52px;
+        font-size: 16px
+    }
+
+    .field label {
+        font-size: 15px
+    }
+
+    .btn {
+        height: 54px;
+        font-size: 17px;
+        border-radius: 14px;
+        margin-top: 8px
+    }
+
+    .alert.erro, .alert.ok {
+        font-size: 15px
+    }
+
+    .mobile-switch {
+        display: block;
+        width: 100%;
+        margin-top: 18px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        font-size: 15.5px;
+        color: var(--ink-soft);
+        text-align: center
+    }
+
+        .mobile-switch a {
+            display: inline-block;
+            padding: 10px 6px;
+            color: var(--ok);
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer
+        }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .form-container form {
+        animation: none !important
+    }
+}
+
+/* ═════════ INDEX — mobile ═════════ */
+@media(max-width:700px) {
+    html {
+        font-size: 106%
+    }
+    /* clip corta o excesso sem criar contêiner de scroll (corrige scroll travado) */
+    html, body {
+        overflow-x: clip !important
+    }
+
+        body main {
+            padding-bottom: 0 !important
+        }
+
+    #navbar {
+        height: calc(4rem + env(safe-area-inset-top));
+        padding-top: env(safe-area-inset-top)
+    }
+
+    #mobile-drawer {
+        top: calc(4rem + env(safe-area-inset-top))
+    }
+
+    #theme-toggle, #menu-toggle {
+        width: 44px;
+        height: 44px
+    }
+
+    .mobile-menu-content {
+        max-height: none;
+        padding-bottom: calc(2rem + env(safe-area-inset-bottom))
+    }
+
+        .mobile-menu-content a {
+            min-height: 56px;
+            display: flex;
+            align-items: center
+        }
+
+            .mobile-menu-content a.btn-primary {
+                min-height: 52px;
+                justify-content: center
+            }
+
+    #hero {
+        display: block;
+        min-height: auto;
+        padding: calc(4rem + env(safe-area-inset-top) + 1.25rem) 0 2.5rem
+    }
+
+    .hero-left {
+        gap: 1.25rem
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        line-height: 1.1
+    }
+
+    .hero-desc {
+        font-size: 1rem
+    }
+
+    .typewriter-row {
+        align-items: flex-start;
+        min-height: 2.6rem;
+        font-size: .85rem
+    }
+
+    .btn-primary, .btn-ghost-fancy {
+        min-height: 52px;
+        justify-content: center
+    }
+
+    .animate-float, .rec-card {
+        animation: none !important
+    }
+
+    .section-pad, .dispositivos-section {
+        padding: 3.25rem 0
+    }
+
+    .section-header {
+        margin-bottom: 1.75rem
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr !important;
+        gap: 1.5rem 1rem;
+        padding-block: 2rem
+    }
+
+    .stat-num {
+        font-size: 2rem
+    }
+
+    .stat-label {
+        font-size: .85rem
+    }
+
+    .device-anim-wrap {
+        height: 15rem
+    }
+
+    .impacto-card {
+        grid-template-columns: auto 1fr;
+        gap: .9rem
+    }
+
+    .farmer-img-wrap img {
+        height: 14rem
+    }
+
+    .steps-grid, .features-grid, .problema-cards {
+        grid-template-columns: 1fr !important;
+        gap: .9rem
+    }
+
+    .feat-wide {
+        grid-column: auto !important
+    }
+
+    .acc-trigger {
+        min-height: 60px
+    }
+
+    .acc-content {
+        padding-left: 0;
+        padding-right: 0
+    }
+
+    .cta-section {
+        padding: 3rem var(--gutter)
+    }
+
+    .cta-btns {
+        flex-direction: column;
+        align-items: stretch
+    }
+
+        .cta-btns > * {
+            width: 100%
+        }
+
+    footer {
+        padding-bottom: calc(6.5rem + env(safe-area-inset-bottom))
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr
+    }
+
+    /* barra fixa inferior (estilo app) */
+    .m-cta-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        padding: .75rem 1rem calc(.75rem + env(safe-area-inset-bottom));
+        background: color-mix(in srgb,var(--background) 92%,transparent);
+        backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        transition: transform .3s var(--transition-smooth)
+    }
+
+        .m-cta-bar.hide {
+            transform: translateY(110%)
+        }
+
+        .m-cta-bar a {
+            flex: 1;
+            justify-content: center;
+            min-height: 50px
+        }
+
+    body:has(#navbar.menu-open) .m-cta-bar {
+        display: none
+    }
+}
+
+@media(max-width:360px) {
+    h1 {
+        font-size: 1.95rem
+    }
 }

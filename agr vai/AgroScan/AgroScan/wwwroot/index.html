@@ -3,554 +3,542 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#5a8a6a" />
     <title>AgroScan — Diagnóstico inteligente para o campo</title>
     <link rel="icon" type="image/png" href="imagens/icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/index.css" />
     <link rel="stylesheet" href="css/mobile-publico.css" />
     <link rel="stylesheet" href="css/mobile.css" />
+    <link rel="stylesheet" href="css/landing-sistema.css" />
     <script src="js/mobile.js"></script>
     <script src="js/index.js" defer></script>
 </head>
 <body>
 
-  <!-- NAv -->
-  <nav id="navbar">
-    <a href="#hero" id="nav-logo" onclick="closeMobileMenu()">
-      <span class="text-primary">Agro</span><span>Scan</span>
-    </a>
-    <div class="nav-links">
-      <a href="#como-funciona">Como funciona</a>
-      <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#impacto">Impacto</a>
-      <a href="#faq">FAQ</a>
+    <!-- NAV -->
+    <nav id="navbar">
+        <a href="#hero" id="nav-logo" onclick="closeMobileMenu()">
+            <span class="text-primary">Agro</span><span>Scan</span>
+        </a>
+        <div class="nav-links">
+            <a href="#como-funciona">Como funciona</a>
+            <a href="#funcionalidades">Funcionalidades</a>
+            <a href="#impacto">Impacto</a>
+            <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-actions">
+            <button id="theme-toggle" aria-label="Mudar tema">
+                <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+                <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+            </button>
+            <a href="login.html" class="btn-shine btn-primary nav-cta">
+                Acessar
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+            </a>
+            <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
+                <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+                <svg id="icon-x" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile drawer -->
+    <div id="mobile-drawer">
+        <div class="mobile-backdrop" onclick="closeMobileMenu()"></div>
+        <div class="mobile-menu-content animate-fade-up">
+            <a href="#como-funciona" onclick="closeMobileMenu()">Como funciona</a>
+            <a href="#funcionalidades" onclick="closeMobileMenu()">Funcionalidades</a>
+            <a href="#impacto" onclick="closeMobileMenu()">Impacto</a>
+            <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+            <a href="login.html" class="btn-shine btn-primary" style="margin-top:1.5rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.5rem;">
+                Acessar agora
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+            </a>
+        </div>
     </div>
-    <div class="nav-actions">
-      <button id="theme-toggle" aria-label="Mudar tema">
-        <!-- Moon icon -->
-        <svg id="icon-moon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-        <!-- Sun icon -->
-        <svg id="icon-sun" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-      </button>
-      <a href="login.html" class="btn-shine btn-primary nav-cta">
-        Acessar
-        <!-- ArrowRight -->
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-      <button id="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
-        <!-- Menu -->
-        <svg id="icon-menu" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-        <!-- X -->
-        <svg id="icon-x" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+
+    <main>
+
+        <!-- HERO -->
+        <section id="hero">
+            <div class="blob blob-top-right"></div>
+            <div class="blob blob-bottom-left"></div>
+            <div class="hero-grid container">
+                <div class="hero-left animate-fade-up">
+                    <h1>Diagnóstico <em>inteligente</em><br />para o campo</h1>
+                    <p class="hero-desc">
+                        Tire uma foto da planta. O <strong>AgroScan</strong> identifica
+                        pragas e doenças em hortaliças com visão computacional, sem jargão, com tratamentos agroecológicos prontos.
+                    </p>
+                    <div class="typewriter-row">
+                        <span class="text-muted" style="flex-shrink:0">›</span>
+                        <span id="typewriter" class="text-primary"></span>
+                        <span class="cursor"></span>
+                    </div>
+                    <div class="hero-btns">
+                        <a href="login.html" class="btn-shine btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
+                            Começar agora
+                        </a>
+                        <a href="#como-funciona" class="btn-ghost-fancy">
+                            Ver como funciona
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-right animate-fade-up" style="animation-delay:.2s">
+                    <div class="card-fancy diag-card animate-float">
+                        <div class="diag-header">
+                            <div class="icon-box">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
+                            </div>
+                            <div class="diag-title-block">
+                                <div class="text-sm fw-medium">Analisando folha...</div>
+                                <div class="text-xs text-muted">Tomate · variedade local</div>
+                            </div>
+                        </div>
+                        <div class="diag-img-wrap">
+                            <img src="imagens/folha.png" alt="Folha de tomate analisada por IA" loading="lazy" />
+                        </div>
+                        <div class="diag-bars">
+                            <div class="bar-row">
+                                <span class="bar-label">Míldio</span>
+                                <div class="bar-track"><div class="bar-fill bar-strong" style="width:91%"></div></div>
+                                <span class="bar-pct text-primary fw-mono">91%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label text-muted">Pinta-preta</span>
+                                <div class="bar-track"><div class="bar-fill bar-weak" style="width:30%"></div></div>
+                                <span class="bar-pct text-muted fw-mono">30%</span>
+                            </div>
+                            <div class="bar-row">
+                                <span class="bar-label text-muted">Ferrugem</span>
+                                <div class="bar-track"><div class="bar-fill bar-weak" style="width:9%"></div></div>
+                                <span class="bar-pct text-muted fw-mono">9%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-fancy rec-card animate-float" style="animation-delay:1.5s">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
+                        </div>
+                        <div>
+                            <div class="text-sm fw-medium">Recomendação: Calda bordalesa</div>
+                            <div class="text-xs text-muted">Solução agroecológica · baixo custo · ingredientes locais</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- STATS -->
+        <section class="stats-section border-y">
+            <div class="stats-grid container">
+                <div class="stat-item">
+                    <div class="stat-num">77%</div>
+                    <p class="stat-label">dos estabelecimentos agrícolas brasileiros são de agricultura familiar</p>
+                    <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">40%</div>
+                    <p class="stat-label">da produção agrícola mundial é perdida para pragas e doenças todo ano</p>
+                    <div class="stat-src"><a href="https://www.fao.org/brasil/noticias/detail-events/en/c/1411810/" target="_blank" rel="noopener noreferrer">FAO · 2021</a></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">10,1M</div>
+                    <p class="stat-label">de trabalhadores estão na agricultura familiar no Brasil</p>
+                    <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-num">3%</div>
+                    <p class="stat-label">de mecanização no Nordeste, região com mais pequenas propriedades</p>
+                    <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/29724-atlas-do-espaco-rural-retrata-diversidade-e-desigualdade-do-campo-brasileiro" target="_blank" rel="noopener noreferrer">Atlas do Espaço Rural · IBGE</a></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISPOSITIVOS -->
+        <section class="dispositivos-section border-y">
+            <div class="container dispositivos-grid">
+                <div>
+                    <p class="mono-label">Em qualquer tela</p>
+                    <h2>Do <em>notebook</em><br>ao campo</h2>
+                    <p class="section-desc max-w-md">
+                        O AgroScan se adapta a qualquer dispositivo — basta uma câmera e conexão.
+                        Use no computador para registros, no tablet em campo ou direto no celular entre as fileiras de hortaliças.
+                    </p>
+                    <ul class="device-tags">
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
+                            Notebook
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+                            Tablet
+                        </li>
+                        <li>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+                            Celular
+                        </li>
+                    </ul>
+                </div>
+                <div class="device-anim-wrap">
+                    <div class="device-loader"></div>
+                    <div class="device-loader"></div>
+                    <div class="device-loader"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROBLEMA -->
+        <section id="problema" class="section-pad">
+            <div class="container problema-grid">
+                <div class="sticky-col">
+                    <p class="mono-label">O Problema</p>
+                    <h2>Cada dia sem diagnóstico <em>custa colheita</em></h2>
+                    <p class="section-desc">
+                        Segundo a FAO, até 40% da produção agrícola mundial é perdida para pragas e doenças todo ano —
+                        prejuízo de mais de US$ 220 bilhões. No Brasil, as perdas ultrapassam R$ 60 bilhões anuais (Embrapa).
+                    </p>
+                    <p class="text-muted" style="font-size:1rem;margin-top:1rem;line-height:1.7">
+                        Com apenas 3% de mecanização no Nordeste e sem assistência técnica na maioria dos municípios rurais,
+                        quem cultiva hortaliças precisa de uma solução no bolso, rápida, simples e sem depender de especialistas distantes.
+                    </p>
+                </div>
+                <div class="problema-cards">
+                    <div class="card-fancy stat-card">
+                        <div class="stat-card-num">18,2%</div>
+                        <p>dos agricultores familiares têm acesso à assistência técnica — no Nordeste, apenas 7,3%.</p>
+                        <div class="stat-src"><a href="https://www.bnb.gov.br/revista/index.php/ren/article/view/1271/846" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>
+                    </div>
+                    <div class="card-fancy stat-card">
+                        <div class="stat-card-num">87%</div>
+                        <p>da mandioca brasileira vem da agricultura familiar — também 70% do feijão e 60% do leite.</p>
+                        <div class="stat-src"><a href="https://www.fao.org/family-farming/detail/en/c/454156/" target="_blank" rel="noopener noreferrer">Embrapa · IBGE</a></div>
+                    </div>
+                    <div class="card-fancy stat-card">
+                        <div class="stat-card-num">40%</div>
+                        <p>da renda em 90% dos municípios pequenos vem da agricultura familiar.</p>
+                        <div class="stat-src"><a href="https://ww2.contag.org.br/contag-lanca-anuario-estatistico-da-agricultura-familiar-2023-20230725" target="_blank" rel="noopener noreferrer">CONTAG · 2023</a></div>
+                    </div>
+                    <div class="card-fancy stat-card">
+                        <div class="stat-card-num">80,9M ha</div>
+                        <p>ocupados pela agricultura familiar — 23% da área, 67% dos empregos rurais.</p>
+                        <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COMO FUNCIONA -->
+        <section id="como-funciona" class="section-pad bg-surface border-y">
+            <div class="container">
+                <div class="section-header">
+                    <p class="mono-label">Fluxo do aplicativo</p>
+                    <h2>Simples como <em>tirar uma foto</em></h2>
+                    <p class="section-desc">Quatro passos para obter diagnóstico e tratamento.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="card-fancy step-card">
+                        <div class="step-num">01</div>
+                        <div class="icon-box step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
+                        </div>
+                        <h3>Fotografar</h3>
+                        <p>Aponte a câmera para a folha, caule ou fruto da hortaliça com sintomas. Quanto mais nítida a foto, mais preciso o diagnóstico.</p>
+                    </div>
+                    <div class="card-fancy step-card">
+                        <div class="step-num">02</div>
+                        <div class="icon-box step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" /><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" /><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" /><path d="M17.599 6.5a3 3 0 0 0 .399-1.375" /><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" /><path d="M3.477 10.896a4 4 0 0 1 .585-.396" /><path d="M19.938 10.5a4 4 0 0 1 .585.396" /><path d="M6 18a4 4 0 0 1-1.967-.516" /><path d="M19.967 17.484A4 4 0 0 1 18 18" /></svg>
+                        </div>
+                        <h3>Analisar</h3>
+                        <p>A IA processa a imagem direto no celular e identifica padrões típicos de doenças em hortaliças em segundos.</p>
+                    </div>
+                    <div class="card-fancy step-card">
+                        <div class="step-num">03</div>
+                        <div class="icon-box step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z" /><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" /></svg>
+                        </div>
+                        <h3>Diagnosticar</h3>
+                        <p>Veja o nome da doença ou praga em linguagem simples, com nível de confiança e ícones.</p>
+                    </div>
+                    <div class="card-fancy step-card">
+                        <div class="step-num">04</div>
+                        <div class="icon-box step-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6l3.056 8.871A2 2 0 0 1 15.157 19H8.843a2 2 0 0 1-1.9-2.129L10 8V2" /><path d="M6 2h12" /><path d="M10 12.5a1.5 1.5 0 0 0 1.5 1.5" /></svg>
+                        </div>
+                        <h3>Tratar</h3>
+                        <p>Receba sugestões agroecológicas adequadas a hortaliças com ingredientes locais.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNCIONALIDADES -->
+        <section id="funcionalidades" class="section-pad">
+            <div class="container">
+                <div class="section-header">
+                    <p class="mono-label">Funcionalidades</p>
+                    <h2>Feito para quem <em>trabalha no campo</em></h2>
+                    <p class="section-desc">Cada detalhe pensado para a realidade do agricultor brasileiro.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="card-fancy feat-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" /></svg>
+                        </div>
+                        <h3>Linguagem simples</h3>
+                        <p>Interface com ícones e textos curtos. Sem jargão técnico. Acessível a qualquer nível de escolaridade digital.</p>
+                    </div>
+                    <div class="card-fancy feat-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10" /><path d="M10 20c5.5-2.5.8-6.4 3-10" /><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z" /><path d="M14.1 6a7 7 0 0 1 1.1 7.2 6 6 0 0 0-4.9-4.4" /></svg>
+                        </div>
+                        <h3>Receitas agroecológicas</h3>
+                        <p>Tratamentos de baixo custo para hortaliças com ingredientes locais validados agronomicamente.</p>
+                    </div>
+                    <div class="card-fancy feat-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8" /><path d="M3 22h18" /><path d="M14 22a7 7 0 1 0 0-14h-1" /><path d="M9 14h2" /><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z" /><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3" /></svg>
+                        </div>
+                        <h3>Visão computacional</h3>
+                        <p>Usamos o melhor da IA para detectar sintomas em folhas de hortaliças em segundos, direto no celular.</p>
+                    </div>
+                    <div class="card-fancy feat-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" /><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" /></svg>
+                        </div>
+                        <h3>Base de conhecimento em hortaliças</h3>
+                        <p>Doenças, pragas e desordens das hortaliças mais cultivadas pela agricultura familiar brasileira, em português.</p>
+                    </div>
+                    <div class="card-fancy feat-card feat-wide">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1" /><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /><line x1="12" y1="11" x2="12" y2="17" /><line x1="9" y1="14" x2="15" y2="14" /></svg>
+                        </div>
+                        <h3>Histórico de diagnósticos</h3>
+                        <p>Registros automáticos da sua horta salvos no sistema, consultas anteriores sempre à mão.</p>
+                    </div>
+                    <div class="mascote-cell">
+                        <img src="imagens/mascote.png" alt="Mascote AgroScan — agricultor de musgo segurando celular e tablet" loading="lazy" class="mascote-img animate-float" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- IMPACTO -->
+        <section id="impacto" class="section-pad bg-surface border-y">
+            <div class="container impacto-grid">
+                <div class="sticky-col">
+                    <p class="mono-label">Impacto Esperado</p>
+                    <h2>Tecnologia que <em>transforma vidas</em> no campo</h2>
+                    <div class="farmer-img-wrap">
+                        <img src="imagens/foto.png" alt="Agricultor usando AgroScan no campo" loading="lazy" />
+                    </div>
+                </div>
+                <div class="impacto-rows">
+                    <article class="card-fancy impacto-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8" /><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z" /><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z" /><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z" /></svg>
+                        </div>
+                        <div>
+                            <p class="impacto-tag">01 — Alimentação</p>
+                            <h3>Segurança Alimentar</h3>
+                            <p>Hortaliças saudáveis significam mais alimento fresco na mesa das famílias e das comunidades. Menos perdas na horta, mais comida produzida localmente.</p>
+                        </div>
+                    </article>
+                    <article class="card-fancy impacto-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6" /><path d="M18.09 10.37A6 6 0 1 1 10.34 18" /><path d="M7 6h1v4" /><path d="m16.71 13.88.7.71-2.82 2.82" /></svg>
+                        </div>
+                        <div>
+                            <p class="impacto-tag">02 — Economia</p>
+                            <h3>Renda Familiar</h3>
+                            <p>Diagnóstico precoce em hortaliças reduz perdas e custos com defensivos, aumentando a produtividade da horta sem elevar despesas.</p>
+                        </div>
+                    </article>
+                    <article class="card-fancy impacto-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="2" y1="12" x2="22" y2="12" /><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
+                        </div>
+                        <div>
+                            <p class="impacto-tag">03 — Meio Ambiente</p>
+                            <h3>Sustentabilidade</h3>
+                            <p>Tratamentos agroecológicos para hortaliças reduzem o uso de químicos pesados, protegendo solo, água e biodiversidade local.</p>
+                        </div>
+                    </article>
+                    <article class="card-fancy impacto-card">
+                        <div class="icon-box">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2" /><line x1="12" y1="18" x2="12.01" y2="18" /></svg>
+                        </div>
+                        <div>
+                            <p class="impacto-tag">04 — Inclusão</p>
+                            <h3>Tecnologia Acessível</h3>
+                            <p>Funciona em celulares simples, leva ciência aplicada às hortaliças onde antes não chegava assistência técnica.</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section id="faq" class="section-pad">
+            <div class="container faq-wrap">
+                <div class="section-header">
+                    <p class="mono-label">Perguntas frequentes</p>
+                    <h2>Tudo que você precisa <em>saber</em></h2>
+                    <p class="section-desc">Respostas rápidas sobre o AgroScan, sua tecnologia e como ele apoia o agricultor.</p>
+                </div>
+                <div class="accordion" data-type="multiple">
+
+                    <div class="acc-item card-fancy">
+                        <button class="acc-trigger" aria-expanded="false">
+                            <div class="acc-trigger-inner">
+                                <div class="icon-box acc-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                                </div>
+                                <span>Quais hortaliças e doenças o sistema reconhece?</span>
+                            </div>
+                            <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                        <div class="acc-content">
+                            <div>
+                                <p>O AgroScan é focado em hortaliças cultivadas pela agricultura familiar — tomate, alface, pimentão, pepino, abobrinha, couve, entre outras. Identifica as principais doenças foliares como míldio, oídio, pinta-preta, ferrugem e mancha-bacteriana, além de pragas comuns nessas culturas.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acc-item card-fancy">
+                        <button class="acc-trigger" aria-expanded="false">
+                            <div class="acc-trigger-inner">
+                                <div class="icon-box acc-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                                </div>
+                                <span>Como o AgroScan diferencia uma doença de uma deficiência nutricional na hortaliça?</span>
+                            </div>
+                            <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                        <div class="acc-content">
+                            <div>
+                                <p>A IA foi treinada com milhares de imagens classificadas por especialistas, aprendendo padrões visuais distintos: manchas com bordas definidas e progressão são típicas de fungos e bactérias, enquanto amarelecimento uniforme costuma indicar deficiência. Quando há dúvida, o app mostra as duas hipóteses com nível de confiança.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acc-item card-fancy">
+                        <button class="acc-trigger" aria-expanded="false">
+                            <div class="acc-trigger-inner">
+                                <div class="icon-box acc-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                                </div>
+                                <span>Preciso de um celular potente para usar?</span>
+                            </div>
+                            <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                        <div class="acc-content">
+                            <div>
+                                <p>Não. O AgroScan foi otimizado para funcionar bem em celulares simples e antigos, com Android 6.0 ou superior. O processamento de cada foto leva menos de 2 segundos.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acc-item card-fancy">
+                        <button class="acc-trigger" aria-expanded="false">
+                            <div class="acc-trigger-inner">
+                                <div class="icon-box acc-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                                </div>
+                                <span>As receitas de tratamento para hortaliças são seguras?</span>
+                            </div>
+                            <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                        <div class="acc-content">
+                            <div>
+                                <p>Sim. Todas as recomendações agroecológicas são adequadas ao cultivo de hortaliças, validadas agronomicamente, com baixo custo e ingredientes encontrados localmente.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="acc-item card-fancy">
+                        <button class="acc-trigger" aria-expanded="false">
+                            <div class="acc-trigger-inner">
+                                <div class="icon-box acc-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg>
+                                </div>
+                                <span>O sistema é gratuito?</span>
+                            </div>
+                            <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9" /></svg>
+                        </button>
+                        <div class="acc-content">
+                            <div>
+                                <p>Sim. O AgroScan é um projeto voltado para inclusão tecnológica no campo e para apoiar quem cultiva hortaliças na agricultura familiar brasileira — totalmente gratuito.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section id="cta" class="section-pad cta-section">
+            <div class="container cta-inner">
+                <div class="cta-glow"></div>
+                <div class="cta-content">
+                    <p class="mono-label">Pronto para começar?</p>
+                    <h2 class="cta-heading">
+                        Diagnóstico&nbsp;<span class="cta-words"><span class="cta-word-track"><span>inteligente</span><span>seguro</span><span>simples</span><span>rápido</span><span>inteligente</span></span></span>
+                        <br />ao alcance da mão
+                    </h2>
+                    <p class="section-desc cta-desc">
+                        Junte-se aos agricultores familiares que já estão usando o AgroScan para proteger suas colheitas.
+                    </p>
+                    <div class="cta-btns">
+                        <a href="login.html" class="btn-shine btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg>
+                            Acessar o Sistema
+                        </a>
+                        <a href="#como-funciona" class="btn-ghost-fancy">
+                            Saber mais
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer>
+            <div class="container footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo"><span class="text-primary">Agro</span><span>Scan</span></div>
+                    <p>IA para o campo. Diagnóstico de pragas e doenças em hortaliças para a agricultura familiar brasileira.</p>
+                </div>
+                <div>
+                    <div class="footer-col-title">Produto</div>
+                    <ul>
+                        <li><a href="#como-funciona">Como funciona</a></li>
+                        <li><a href="#funcionalidades">Funcionalidades</a></li>
+                        <li><a href="#impacto">Impacto</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="container footer-bottom">
+                <span>© <span id="year"></span> AgroScan. Todos os direitos reservados.</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- Barra fixa mobile -->
+    <div class="m-cta-bar hide" id="m-cta-bar">
+        <a href="login.html" class="btn-shine btn-primary">Acessar o AgroScan</a>
     </div>
-  </nav>
 
-  <!-- Mobile drawer -->
-  <div id="mobile-drawer">
-    <div class="mobile-backdrop" onclick="closeMobileMenu()"></div>
-    <div class="mobile-menu-content animate-fade-up">
-      <a href="#como-funciona" onclick="closeMobileMenu()">Como funciona</a>
-      <a href="#funcionalidades" onclick="closeMobileMenu()">Funcionalidades</a>
-      <a href="#impacto" onclick="closeMobileMenu()">Impacto</a>
-      <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
-      <a href="#cta" onclick="closeMobileMenu()" class="btn-shine btn-primary" style="margin-top:1.5rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:1rem 1.5rem;border-radius:9999px;">
-        Acessar agora
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <main>
-
-    <!-- HERO -->
-    <section id="hero">
-      <div class="blob blob-top-right"></div>
-      <div class="blob blob-bottom-left"></div>
-      <div class="hero-grid container">
-        <div class="hero-left animate-fade-up">
-          <h1>Diagnóstico <em>inteligente</em><br />para o campo</h1>
-          <p class="hero-desc">
-            Tire uma foto da planta. O <strong>AgroScan</strong> identifica
-            pragas e doenças em hortaliças com visão computacional, sem jargão, com tratamentos agroecológicos prontos.
-          </p>
-          <div class="typewriter-row">
-            <span class="text-muted" style="flex-shrink:0">›</span>
-            <span id="typewriter" class="text-primary"></span>
-            <span class="cursor"></span>
-          </div>
-          <div class="hero-btns">
-            <a href="#cta" class="btn-shine btn-primary">
-              <!-- Sparkles -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4"/><path d="M22 5h-4"/><path d="M4 17v2"/><path d="M5 18H3"/></svg>
-              Começar agora
-            </a>
-            <a href="#como-funciona" class="btn-ghost-fancy">
-              Ver como funciona
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
-        </div>
-
-        <!-- Right — diagnostic card -->
-        <div class="hero-right animate-fade-up" style="animation-delay:.2s">
-          <div class="card-fancy diag-card animate-float">
-            <div class="diag-header">
-              <div class="icon-box">
-                <!-- Leaf -->
-                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-              </div>
-              <div class="diag-title-block">
-                <div class="text-sm fw-medium">Analisando folha...</div>
-                <div class="text-xs text-muted">Tomate · variedade local</div>
-              </div>
-            </div>
-            <div class="diag-img-wrap">
-              <img src="imagens/folha.png" alt="Folha de tomate analisada por IA" loading="lazy" />
-            </div>
-            <div class="diag-bars">
-              <div class="bar-row">
-                <span class="bar-label">Míldio</span>
-                <div class="bar-track"><div class="bar-fill bar-strong" style="width:91%"></div></div>
-                <span class="bar-pct text-primary fw-mono">91%</span>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label text-muted">Pinta-preta</span>
-                <div class="bar-track"><div class="bar-fill bar-weak" style="width:30%"></div></div>
-                <span class="bar-pct text-muted fw-mono">30%</span>
-              </div>
-              <div class="bar-row">
-                <span class="bar-label text-muted">Ferrugem</span>
-                <div class="bar-track"><div class="bar-fill bar-weak" style="width:9%"></div></div>
-                <span class="bar-pct text-muted fw-mono">9%</span>
-              </div>
-            </div>
-          </div>
-          <div class="card-fancy rec-card animate-float" style="animation-delay:1.5s">
-            <div class="icon-box">
-              <!-- Leaf -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-            </div>
-            <div>
-              <div class="text-sm fw-medium">Recomendação: Calda bordalesa</div>
-              <div class="text-xs text-muted">Solução agroecológica · baixo custo · ingredientes locais</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- STATS -->
-    <section class="stats-section border-y">
-      <div class="stats-grid container">
-        <div class="stat-item">
-          <div class="stat-num">77%</div>
-          <p class="stat-label">dos estabelecimentos agrícolas brasileiros são de agricultura familiar</p>
-          <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>        </div>
-        <div class="stat-item">
-          <div class="stat-num">40%</div>
-          <p class="stat-label">da produção agrícola mundial é perdida para pragas e doenças todo ano</p>
-          <div class="stat-src"><a href="https://www.fao.org/brasil/noticias/detail-events/en/c/1411810/" target="_blank" rel="noopener noreferrer">FAO · 2021</a></div>        </div>
-        <div class="stat-item">
-          <div class="stat-num">10,1M</div>
-          <p class="stat-label">de trabalhadores estão na agricultura familiar no Brasil</p>
-          <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>        </div>
-        <div class="stat-item">
-          <div class="stat-num">3%</div>
-          <p class="stat-label">de mecanização no Nordeste, região com mais pequenas propriedades</p>
-          <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-noticias/2012-agencia-de-noticias/noticias/29724-atlas-do-espaco-rural-retrata-diversidade-e-desigualdade-do-campo-brasileiro" target="_blank" rel="noopener noreferrer">Atlas do Espaço Rural · IBGE</a></div>        </div>
-      </div>
-    </section>
-
-    <!-- DISPOSITIVOS -->
-    <section class="dispositivos-section border-y">
-      <div class="container dispositivos-grid">
-        <div>
-          <p class="mono-label">Em qualquer tela</p>
-          <h2>Do <em>notebook</em><br>ao campo</h2>
-          <p class="section-desc max-w-md">
-            O AgroScan se adapta a qualquer dispositivo — basta uma câmera e conexão.
-            Use no computador para registros, no tablet em campo ou direto no celular entre as fileiras de hortaliças.
-          </p>
-          <ul class="device-tags">
-            <li>
-              <!-- Laptop -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-              Notebook
-            </li>
-            <li>
-              <!-- Tablet -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              Tablet
-            </li>
-            <li>
-              <!-- Smartphone -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-              Celular
-            </li>
-          </ul>
-        </div>
-        <div class="device-anim-wrap">
-          <div class="device-loader"></div>
-          <div class="device-loader"></div>
-          <div class="device-loader"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PROBLEMA -->
-    <section id="problema" class="section-pad">
-      <div class="container problema-grid">
-        <div class="sticky-col">
-          <p class="mono-label">O Problema</p>
-          <h2>Cada dia sem diagnóstico <em>custa colheita</em></h2>
-          <p class="section-desc">
-            Segundo a FAO, até 40% da produção agrícola mundial é perdida para pragas e doenças todo ano —
-            prejuízo de mais de US$ 220 bilhões. No Brasil, as perdas ultrapassam R$ 60 bilhões anuais (Embrapa).
-          </p>
-          <p class="text-muted" style="font-size:1rem;margin-top:1rem;line-height:1.7">
-            Com apenas 3% de mecanização no Nordeste e sem assistência técnica na maioria dos municípios rurais,
-            quem cultiva hortaliças precisa de uma solução no bolso, rápida, simples e sem depender de especialistas distantes.
-          </p>
-        </div>
-        <div class="problema-cards">
-          <div class="card-fancy stat-card">
-            <div class="stat-card-num">18,2%</div>
-            <p>dos agricultores familiares têm acesso à assistência técnica — no Nordeste, apenas 7,3%.</p>
-            <div class="stat-src"><a href="https://www.bnb.gov.br/revista/index.php/ren/article/view/1271/846" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>          </div>
-          <div class="card-fancy stat-card">
-            <div class="stat-card-num">87%</div>
-            <p>da mandioca brasileira vem da agricultura familiar — também 70% do feijão e 60% do leite.</p>
-            <div class="stat-src"><a href="https://www.fao.org/family-farming/detail/en/c/454156/" target="_blank" rel="noopener noreferrer">Embrapa · IBGE</a></div>          </div>
-          <div class="card-fancy stat-card">
-            <div class="stat-card-num">40%</div>
-            <p>da renda em 90% dos municípios pequenos vem da agricultura familiar.</p>
-            <div class="stat-src"><a href="https://ww2.contag.org.br/contag-lanca-anuario-estatistico-da-agricultura-familiar-2023-20230725" target="_blank" rel="noopener noreferrer">CONTAG · 2023</a></div>          </div>
-          <div class="card-fancy stat-card">
-            <div class="stat-card-num">80,9M ha</div>
-            <p>ocupados pela agricultura familiar — 23% da área, 67% dos empregos rurais.</p>
-            <div class="stat-src"><a href="https://agenciadenoticias.ibge.gov.br/agencia-sala-de-imprensa/2013-agencia-de-noticias/releases/25789-censo-agro-2017-populacao-ocupada-nos-estabelecimentos-agropecuarios-cai-8-8" target="_blank" rel="noopener noreferrer">IBGE · Censo Agro 2017</a></div>          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- COMO FUNCIONA -->
-    <section id="como-funciona" class="section-pad bg-surface border-y">
-      <div class="container">
-        <div class="section-header">
-          <p class="mono-label">Fluxo do aplicativo</p>
-          <h2>Simples como <em>tirar uma foto</em></h2>
-          <p class="section-desc">Quatro passos para obter diagnóstico e tratamento.</p>
-        </div>
-        <div class="steps-grid">
-          <div class="card-fancy step-card">
-            <div class="step-num">01</div>
-            <div class="icon-box step-icon">
-              <!-- Camera -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-            </div>
-            <h3>Fotografar</h3>
-            <p>Aponte a câmera para a folha, caule ou fruto da hortaliça com sintomas. Quanto mais nítida a foto, mais preciso o diagnóstico.</p>
-          </div>
-          <div class="card-fancy step-card">
-            <div class="step-num">02</div>
-            <div class="icon-box step-icon">
-              <!-- Brain -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/><path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/><path d="M17.599 6.5a3 3 0 0 0 .399-1.375"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M19.938 10.5a4 4 0 0 1 .585.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M19.967 17.484A4 4 0 0 1 18 18"/></svg>
-            </div>
-            <h3>Analisar</h3>
-            <p>A IA processa a imagem direto no celular e identifica padrões típicos de doenças em hortaliças em segundos.</p>
-          </div>
-          <div class="card-fancy step-card">
-            <div class="step-num">03</div>
-            <div class="icon-box step-icon">
-              <!-- Leaf -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-            </div>
-            <h3>Diagnosticar</h3>
-            <p>Veja o nome da doença ou praga em linguagem simples, com nível de confiança e ícones.</p>
-          </div>
-          <div class="card-fancy step-card">
-            <div class="step-num">04</div>
-            <div class="icon-box step-icon">
-              <!-- FlaskConical -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2v6l3.056 8.871A2 2 0 0 1 15.157 19H8.843a2 2 0 0 1-1.9-2.129L10 8V2"/><path d="M6 2h12"/><path d="M10 12.5a1.5 1.5 0 0 0 1.5 1.5"/></svg>
-            </div>
-            <h3>Tratar</h3>
-            <p>Receba sugestões agroecológicas adequadas a hortaliças com ingredientes locais.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FUNCIONALIDADES -->
-    <section id="funcionalidades" class="section-pad">
-      <div class="container">
-        <div class="section-header">
-          <p class="mono-label">Funcionalidades</p>
-          <h2>Feito para quem <em>trabalha no campo</em></h2>
-          <p class="section-desc">Cada detalhe pensado para a realidade do agricultor brasileiro.</p>
-        </div>
-        <div class="features-grid">
-          <!-- Brain — wide -->
-          <!-- MessageSquare -->
-          <div class="card-fancy feat-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
-            <h3>Linguagem simples</h3>
-            <p>Interface com ícones e textos curtos. Sem jargão técnico. Acessível a qualquer nível de escolaridade digital.</p>
-          </div>
-          <!-- Sprout — Receitas -->
-          <div class="card-fancy feat-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 1 1.1 7.2 6 6 0 0 0-4.9-4.4"/></svg>
-            </div>
-            <h3>Receitas agroecológicas</h3>
-            <p>Tratamentos de baixo custo para hortaliças com ingredientes locais validados agronomicamente.</p>
-          </div>
-          <!-- Microscope — Visão computacional -->
-          <div class="card-fancy feat-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/><path d="M12 6V3a1 1 0 0 0-1-1H9a1 1 0 0 0-1 1v3"/></svg>
-            </div>
-            <h3>Visão computacional</h3>
-            <p>Usamos o melhor da IA para detectar sintomas em folhas de hortaliças em segundos, direto no celular.</p>
-          </div>
-          <!-- BookOpen -->
-          <div class="card-fancy feat-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-            </div>
-            <h3>Base de conhecimento em hortaliças</h3>
-            <p>Doenças, pragas e desordens das hortaliças mais cultivadas pela agricultura familiar brasileira, em português.</p>
-          </div>
-          <!-- ClipboardList — wide -->
-          <div class="card-fancy feat-card feat-wide">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>
-            </div>
-            <h3>Histórico de diagnósticos</h3>
-            <p>Registros automáticos da sua horta salvos no sistema, consultas anteriores sempre à mão.</p>
-          </div>
-          <!-- Mascote -->
-          <div class="mascote-cell">
-            <img src="imagens/mascote.png" alt="Mascote AgroScan — agricultor de musgo segurando celular e tablet" loading="lazy" class="mascote-img animate-float" />
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- IMPACTO -->
-    <section id="impacto" class="section-pad bg-surface border-y">
-      <div class="container impacto-grid">
-        <div class="sticky-col">
-          <p class="mono-label">Impacto Esperado</p>
-          <h2>Tecnologia que <em>transforma vidas</em> no campo</h2>
-          <div class="farmer-img-wrap">
-            <img src="imagens/foto.png" alt="Agricultor usando AgroScan no campo" loading="lazy" />
-          </div>
-        </div>
-        <div class="impacto-rows">
-          <!-- Wheat (Alimentação) -->
-          <article class="card-fancy impacto-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M11.47 4.53 13 3l1.53 1.53a3.5 3.5 0 0 1 0 4.94L13 11l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M20 2h2v2a4 4 0 0 1-4 4h-2V6a4 4 0 0 1 4-4Z"/><path d="M11.47 17.47 13 19l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L5 19l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M15.47 13.47 17 15l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L9 15l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/><path d="M19.47 9.47 21 11l-1.53 1.53a3.5 3.5 0 0 1-4.94 0L13 11l1.53-1.53a3.5 3.5 0 0 1 4.94 0Z"/></svg>
-            </div>
-            <div>
-              <p class="impacto-tag">01 — Alimentação</p>
-              <h3>Segurança Alimentar</h3>
-              <p>Hortaliças saudáveis significam mais alimento fresco na mesa das famílias e das comunidades. Menos perdas na horta, mais comida produzida localmente.</p>
-            </div>
-          </article>
-          <!-- Coins (Economia) -->
-          <article class="card-fancy impacto-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
-            </div>
-            <div>
-              <p class="impacto-tag">02 — Economia</p>
-              <h3>Renda Familiar</h3>
-              <p>Diagnóstico precoce em hortaliças reduz perdas e custos com defensivos, aumentando a produtividade da horta sem elevar despesas.</p>
-            </div>
-          </article>
-          <!-- Globe -->
-          <article class="card-fancy impacto-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <div>
-              <p class="impacto-tag">03 — Meio Ambiente</p>
-              <h3>Sustentabilidade</h3>
-              <p>Tratamentos agroecológicos para hortaliças reduzem o uso de químicos pesados, protegendo solo, água e biodiversidade local.</p>
-            </div>
-          </article>
-          <!-- Smartphone -->
-          <article class="card-fancy impacto-card">
-            <div class="icon-box">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
-            </div>
-            <div>
-              <p class="impacto-tag">04 — Inclusão</p>
-              <h3>Tecnologia Acessível</h3>
-              <p>Funciona em celulares simples, leva ciência aplicada às hortaliças onde antes não chegava assistência técnica.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    <section id="faq" class="section-pad">
-      <div class="container faq-wrap">
-        <div class="section-header">
-          <p class="mono-label">Perguntas frequentes</p>
-          <h2>Tudo que você precisa <em>saber</em></h2>
-          <p class="section-desc">Respostas rápidas sobre o AgroScan, sua tecnologia e como ele apoia o agricultor.</p>
-        </div>
-        <div class="accordion" data-type="multiple">
-
-          <div class="acc-item card-fancy">
-            <button class="acc-trigger" aria-expanded="false">
-              <div class="acc-trigger-inner">
-                <div class="icon-box acc-icon">
-                  <!-- HelpCircle -->
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </div>
-                <span>Quais hortaliças e doenças o sistema reconhece?</span>
-              </div>
-              <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="acc-content"><div>
-              <p>O AgroScan é focado em hortaliças cultivadas pela agricultura familiar — tomate, alface, pimentão, pepino, abobrinha, couve, entre outras. Identifica as principais doenças foliares como míldio, oídio, pinta-preta, ferrugem e mancha-bacteriana, além de pragas comuns nessas culturas.</p>
-            </div></div>
-          </div>
-
-          <div class="acc-item card-fancy">
-            <button class="acc-trigger" aria-expanded="false">
-              <div class="acc-trigger-inner">
-                <div class="icon-box acc-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </div>
-                <span>Como o AgroScan diferencia uma doença de uma deficiência nutricional na hortaliça?</span>
-              </div>
-              <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="acc-content"><div>
-              <p>A IA foi treinada com milhares de imagens classificadas por especialistas, aprendendo padrões visuais distintos: manchas com bordas definidas e progressão são típicas de fungos e bactérias, enquanto amarelecimento uniforme costuma indicar deficiência. Quando há dúvida, o app mostra as duas hipóteses com nível de confiança.</p>
-            </div></div>
-          </div>
-
-          <div class="acc-item card-fancy">
-            <button class="acc-trigger" aria-expanded="false">
-              <div class="acc-trigger-inner">
-                <div class="icon-box acc-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </div>
-                <span>Preciso de um celular potente para usar?</span>
-              </div>
-              <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="acc-content"><div>
-              <p>Não. O AgroScan foi otimizado para funcionar bem em celulares simples e antigos, com Android 6.0 ou superior. O processamento de cada foto leva menos de 2 segundos.</p>
-            </div></div>
-          </div>
-
-          <div class="acc-item card-fancy">
-            <button class="acc-trigger" aria-expanded="false">
-              <div class="acc-trigger-inner">
-                <div class="icon-box acc-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </div>
-                <span>As receitas de tratamento para hortaliças são seguras?</span>
-              </div>
-              <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="acc-content"><div>
-              <p>Sim. Todas as recomendações agroecológicas são adequadas ao cultivo de hortaliças, validadas agronomicamente, com baixo custo e ingredientes encontrados localmente.</p>
-            </div></div>
-          </div>
-
-          <div class="acc-item card-fancy">
-            <button class="acc-trigger" aria-expanded="false">
-              <div class="acc-trigger-inner">
-                <div class="icon-box acc-icon">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-                </div>
-                <span>O sistema é gratuito?</span>
-              </div>
-              <svg class="acc-chevron" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="acc-content"><div>
-              <p>Sim. O AgroScan é um projeto voltado para inclusão tecnológica no campo e para apoiar quem cultiva hortaliças na agricultura familiar brasileira — totalmente gratuito.</p>
-            </div></div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section id="cta" class="section-pad cta-section">
-      <div class="container cta-inner">
-        <div class="cta-glow"></div>
-        <div class="cta-content">
-          <p class="mono-label">Pronto para começar?</p>
-          <h2 class="cta-heading">
-            Diagnóstico&nbsp;
-            <span class="cta-words">
-              <span class="cta-word-track">
-                <span>inteligente</span>
-                <span>seguro</span>
-                <span>simples</span>
-                <span>rápido</span>
-                <span>inteligente</span>
-              </span>
-            </span>
-            <br />ao alcance da mão
-          </h2>
-          <p class="section-desc cta-desc">
-            Junte-se aos agricultores familiares que já estão usando o AgroScan para proteger suas colheitas.
-          </p>
-          <div class="cta-btns">
-            <a href="login.html" class="btn-shine btn-primary">
-              <!-- Camera -->
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
-              Acessar o Sistema
-            </a>
-            <a href="#como-funciona" class="btn-ghost-fancy">
-              Saber mais
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer>
-      <div class="container footer-grid">
-        <div class="footer-brand">
-          <div class="footer-logo"><span class="text-primary">Agro</span><span>Scan</span></div>
-          <p>IA para o campo. Diagnóstico de pragas e doenças em hortaliças para a agricultura familiar brasileira.</p>
-        </div>
-        <div>
-          <div class="footer-col-title">Produto</div>
-          <ul>
-            <li><a href="#como-funciona">Como funciona</a></li>
-            <li><a href="#funcionalidades">Funcionalidades</a></li>
-            <li><a href="#impacto">Impacto</a></li>
-            <li><a href="#faq">FAQ</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="container footer-bottom">
-        <span>© <span id="year"></span> AgroScan. Todos os direitos reservados.</span>
-      </div>
-    </footer>
-
-  </main>
 </body>
 </html>
