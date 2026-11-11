@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="field">
             <label>Chave de API do Gemini</label>
             <div id="geminiKeyStatus" style="font-size:14px;margin-bottom:6px;color:var(--muted-fg)">Carregando...</div>
-            <input type="text" id="geminiKeyInput" style="width:100%" placeholder="Cole sua chave (AIza...)" autocomplete="off" spellcheck="false">
+            <input type="text" id="geminiKeyInput" style="width:100%" placeholder="Cole sua chave (AIza... ou AQ....)" autocomplete="off" spellcheck="false">
             <div id="geminiKeyErro" style="display:none;color:var(--destructive);font-size:14px;margin-top:6px;"></div>
             <div style="display:flex;gap:8px;margin-top:8px;">
                 <button type="button" class="btn-primary" id="geminiKeySalvar" style="flex:1;justify-content:center;">Salvar chave</button>
@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <li>Entre com sua conta Google.</li>
                     <li>Clique em <strong>Criar chave de API</strong>.</li>
                     <li>Escolha um projeto ou crie um novo.</li>
-                    <li>Copie a chave gerada (começa com <strong>AIza</strong>).</li>
+                    <li>Copie a chave gerada (começa com <strong>AIza</strong> ou <strong>AQ.</strong>).</li>
                     <li>Cole acima e clique em <strong>Salvar chave</strong>.</li>
                 </ol>
                 <p style="font-size:14px;color:var(--muted-fg)">Não compartilhe sua chave. Você pode removê-la aqui quando quiser.</p>

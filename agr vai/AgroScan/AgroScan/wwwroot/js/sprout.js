@@ -4,7 +4,7 @@
     const RAPIDAS = {
         'Como diagnosticar?': 'Vá em Diagnosticar, escolha a hortaliça do seu catálogo, envie a foto, preencha o contexto (opcional, ajuda na precisão) e clique em Analisar com IA. Depois é só salvar no histórico.',
         'Cadastrar hortaliça': 'Em Hortaliças, clique em + Adicionar hortaliça. Ou use Identificar por foto e depois Salvar no catálogo.',
-        'Chave do Gemini': 'Clique no lápis ao lado do seu nome (barra lateral), cole a chave que começa com AIza em Chave de API do Gemini e clique em Salvar chave.',
+        'Chave do Gemini': 'Clique no lápis ao lado do seu nome (barra lateral), cole a chave que começa com AIza ou AQ. em Chave de API do Gemini e clique em Salvar chave.',
         'Acompanhar tratamento': 'No Histórico, clique em Tratamento no diagnóstico. Marque as etapas do checklist; ao concluir todas, marque como curada.',
         'Enviar relatório': 'No Histórico, abra Detalhes: lá há os ícones para baixar PDF, enviar por e-mail ou WhatsApp.'
     };

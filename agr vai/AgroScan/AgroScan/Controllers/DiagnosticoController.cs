@@ -789,14 +789,18 @@ namespace AgroScan.Controllers
                     semChave = true
                 });
 
+            var candidatos = (chaveUsuario || string.IsNullOrWhiteSpace(_config["Gemini:Model"]))
+    ? await GeminiModelos.ResolverListaAsync(_http, apiKey, model)
+    : new List<string> { model };
+            var idxModelo = 0;
+            model = candidatos[0];
+
             try
             {
                 imagemBase64 = NormalizarImagemBase64(imagemBase64);
                 mimeType = NormalizarMimeType(mimeType);
 
                 var textoCompleto = $"{systemPrompt}\n\n{userText}";
-                var url = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent";
-
                 const int maxTentativas = 3;
                 var delays = new[] { 1000, 2000, 4000 };
 
@@ -804,22 +808,42 @@ namespace AgroScan.Controllers
                 string raw = "";
                 var jsonMode = true;
 
-                for (int tentativa = 1; tentativa <= maxTentativas; tentativa++)
+                for (int tentativa = 1; tentativa <= maxTentativas + candidatos.Count; tentativa++)
                 {
+                    var url = $"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent";
                     var payload = MontarPayloadGemini(textoCompleto, imagemBase64, mimeType, jsonMode);
 
                     using var httpReq = new HttpRequestMessage(HttpMethod.Post, url);
                     httpReq.Headers.Add("x-goog-api-key", apiKey);
                     httpReq.Content = new StringContent(payload, Encoding.UTF8, "application/json");
 
-                    resp = await _http.SendAsync(httpReq);
-                    raw = await resp.Content.ReadAsStringAsync();
+                    try
+                    {
+                        using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(45));
+                        resp = await _http.SendAsync(httpReq, cts.Token);
+                        raw = await resp.Content.ReadAsStringAsync(cts.Token);
+                    }
+                    catch (OperationCanceledException)
+                    {
+                        _logger.LogWarning("Gemini {Modelo} estourou 45s.", model);
+                        if (idxModelo + 1 < candidatos.Count) { model = candidatos[++idxModelo]; continue; }
+                        return StatusCode(504, new { erro = "A IA demorou demais para responder. Tente novamente.", transitorio = true });
+                    }
 
                     if (resp.StatusCode == System.Net.HttpStatusCode.BadRequest && jsonMode
                         && !raw.Contains("API_KEY_INVALID") && !raw.Contains("API key not valid"))
                     {
-                        _logger.LogWarning("Gemini 400 com responseMimeType JSON; tentando modo texto. Body: {Body}", raw);
+                        _logger.LogWarning("Gemini 400 com JSON mode; tentando modo texto. Body: {Body}", raw);
                         jsonMode = false;
+                        continue;
+                    }
+
+                    // modelo indisponível/sem permissão para essa chave: tenta o próximo
+                    if ((resp.StatusCode == System.Net.HttpStatusCode.NotFound
+                         || resp.StatusCode == System.Net.HttpStatusCode.Forbidden)
+                        && idxModelo + 1 < candidatos.Count && !raw.Contains("API_KEY_INVALID"))
+                    {
+                        model = candidatos[++idxModelo];
                         continue;
                     }
 
@@ -832,10 +856,6 @@ namespace AgroScan.Controllers
 
                     if (resp.IsSuccessStatusCode || !transitorio)
                         break;
-
-                    _logger.LogWarning(
-                        "Gemini indisponivel (tentativa {Tentativa}/{Max}, HTTP {Status}). Tentando novamente em {Delay}ms.",
-                        tentativa, maxTentativas, (int)resp.StatusCode, delays[tentativa - 1]);
 
                     if (tentativa < maxTentativas)
                         await Task.Delay(delays[tentativa - 1]);

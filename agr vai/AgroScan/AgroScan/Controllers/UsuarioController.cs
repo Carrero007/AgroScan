@@ -116,21 +116,22 @@ namespace AgroScan.Controllers
         public async Task<IActionResult> SalvarChave([FromBody] GeminiKeyRequest req)
         {
             var chave = (req.Chave ?? "").Trim();
-            if (!chave.StartsWith("AIza") || chave.Length < 30 || chave.Length > 60 || chave.Any(char.IsWhiteSpace))
-                return BadRequest(new { erro = "Chave inválida. Ela começa com \"AIza\" e não tem espaços." });
+            // Formato aceito: legado "AIza..." e o novo "AQ...." — quem valida de verdade é o Google.
+            if (chave.Length < 20 || chave.Length > 200 || chave.Any(char.IsWhiteSpace))
+                return BadRequest(new { erro = "Chave inválida. Copie a chave inteira, sem espaços." });
 
             try
             {
                 var http = _httpFactory.CreateClient();
                 http.Timeout = TimeSpan.FromSeconds(10);
-                using var rq = new HttpRequestMessage(HttpMethod.Get,
-                    "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1");
-                rq.Headers.Add("x-goog-api-key", chave);
-                var resp = await http.SendAsync(rq);
-                if (resp.StatusCode is System.Net.HttpStatusCode.BadRequest or System.Net.HttpStatusCode.Forbidden)
+                var (status, modelo) = await GeminiModelos.ListarAsync(http, chave);
+
+                if (status is System.Net.HttpStatusCode.BadRequest or System.Net.HttpStatusCode.Unauthorized or System.Net.HttpStatusCode.Forbidden)
                     return BadRequest(new { erro = "O Google recusou essa chave. Confira se copiou inteira." });
-                if (!resp.IsSuccessStatusCode)
+                if ((int)status >= 400)
                     return StatusCode(502, new { erro = "Não foi possível validar a chave agora. Tente novamente." });
+                if (modelo == null)
+                    return BadRequest(new { erro = "Essa chave não tem acesso a nenhum modelo Gemini Flash com suporte a imagens." });
 
                 using var conn = new SqlConnection(ConnStr);
                 using var cmd = new SqlCommand("UPDATE Usuarios SET GeminiApiKeyEnc=@k WHERE UsuarioId=@id", conn);
@@ -138,7 +139,7 @@ namespace AgroScan.Controllers
                 cmd.Parameters.AddWithValue("@id", UsuarioIdAtual);
                 conn.Open();
                 cmd.ExecuteNonQuery();
-                return Ok(new { sucesso = true });
+                return Ok(new { sucesso = true, modelo });
             }
             catch (Exception)
             {
