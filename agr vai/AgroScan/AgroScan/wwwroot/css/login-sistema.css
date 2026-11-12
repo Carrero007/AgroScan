@@ -1,14 +1,14 @@
 ﻿/* login-sistema.css — alinha login/cadastro ao visual interno. Carregar POR ÚLTIMO. */
 :root {
-    --bg: #f5f0e8;
-    --paper: #faf7f2;
+    --bg: #e4ddcd;
+    --paper: #fcfaf6;
     --paper-dim: #ede8df;
     --ink: #2a2a24;
     --ink-soft: #5e5648;
     --ink-faint: #8a8272;
-    --line: #ddd8ce;
-    --line-strong: #cfc9ba;
-    --panel-deep: #ede8df;
+    --line: #d3ccb9;
+    --line-strong: #bfb8a4;
+    --panel-deep: #dbe6d8;
     --panel-mid: #ede8df;
     --panel-edge: #ede8df;
     --panel-glow: #5a8a6a;
@@ -24,15 +24,15 @@
 }
 
 .dark {
-    --bg: #0a0a0a;
-    --paper: #111;
+    --bg: #050505;
+    --paper: #131313;
     --paper-dim: #1a1a1a;
     --ink: #e8e8e8;
     --ink-soft: #9a9a9a;
     --ink-faint: #666;
-    --line: rgba(255,255,255,.1);
-    --line-strong: rgba(255,255,255,.16);
-    --panel-deep: #080808;
+    --line: rgba(255,255,255,.14);
+    --line-strong: rgba(255,255,255,.22);
+    --panel-deep: #17251c;
     --panel-mid: #080808;
     --panel-edge: #080808;
     --panel-glow: #4a7a58;
@@ -67,8 +67,12 @@ body {
 /* card plano */
 .main {
     background: var(--paper);
-    border: 1px solid var(--line);
-    box-shadow: none
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 10px 30px rgba(40, 35, 20, .12)
+}
+
+.dark .main {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .5)
 }
 
 .eyebrow, .ov-eyebrow {

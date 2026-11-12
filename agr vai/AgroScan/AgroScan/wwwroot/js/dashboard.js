@@ -20,6 +20,13 @@ let sortState = { key: null, dir: 1 };
 const DIAS_SEMANA = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const PALETA_CULTURAS = ["#5a8a6a", "#7aaa88", "#c4b86a", "#c4844a", "#8c6fd6", "#5b8def", "#d15b5b", "#3ab6c2"];
 
+// Cor única por cultura: usa a paleta e, passando dela, gera matizes novos (golden angle) sem repetir.
+function corCultura(i) {
+    if (i < PALETA_CULTURAS.length) return PALETA_CULTURAS[i];
+    const h = Math.round(((i - PALETA_CULTURAS.length) * 137.508 + 20) % 360);
+    return `hsl(${h}, 55%, ${i % 2 ? 48 : 58}%)`;
+}
+
 function normalizarSeveridade(gravidade) {
     if (gravidade === "alta") return "Alta";
     if (gravidade === "media") return "Média";
@@ -51,7 +58,7 @@ function mapearDadosApi(json) {
     cultureData = json.distribuicao.map((item, i) => ({
         name: item.cultura,
         value: item.percentual,
-        hex: PALETA_CULTURAS[i % PALETA_CULTURAS.length],
+        hex: corCultura(i),
     }));
 
     const buscaSeveridade = nivel => json.severidade.find(s => s.nivel === nivel)?.total ?? 0;
