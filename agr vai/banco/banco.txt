@@ -163,4 +163,25 @@ IF COL_LENGTH('dbo.Hortalicas','ImagemDados') IS NULL ALTER TABLE dbo.Hortalicas
 IF COL_LENGTH('dbo.TratamentoFotos','Dados') IS NULL ALTER TABLE dbo.TratamentoFotos ADD Dados VARBINARY(MAX) NULL;
 GO
 
-
+IF OBJECT_ID('dbo.ChatSessoes') IS NULL
+CREATE TABLE dbo.ChatSessoes(
+  SessaoId INT IDENTITY(1,1) PRIMARY KEY,
+  UsuarioId INT NOT NULL,
+  Titulo NVARCHAR(80) NOT NULL DEFAULT 'Nova conversa',
+  UltimaAtividade DATETIME NOT NULL DEFAULT GETDATE());
+GO
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE name='IX_ChatSessoes_U')
+CREATE INDEX IX_ChatSessoes_U ON dbo.ChatSessoes(UsuarioId, UltimaAtividade DESC);
+GO
+IF OBJECT_ID('dbo.ChatMensagens') IS NULL
+CREATE TABLE dbo.ChatMensagens(
+  MensagemId INT IDENTITY(1,1) PRIMARY KEY,
+  SessaoId INT NOT NULL,
+  Role VARCHAR(10) NOT NULL,
+  Conteudo NVARCHAR(MAX) NOT NULL,
+  CriadoEm DATETIME NOT NULL DEFAULT GETDATE(),
+  CONSTRAINT FK_CM_S FOREIGN KEY(SessaoId) REFERENCES dbo.ChatSessoes(SessaoId) ON DELETE CASCADE);
+GO
+IF NOT EXISTS(SELECT 1 FROM sys.indexes WHERE name='IX_CM_S')
+CREATE INDEX IX_CM_S ON dbo.ChatMensagens(SessaoId, MensagemId);
+GO
