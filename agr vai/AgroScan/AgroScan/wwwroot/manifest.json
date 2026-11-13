@@ -1,7 +1,7 @@
 {
-  "name": "AgroScan - Diagn�stico Agron�mico",
+  "name": "AgroScan - Diagnóstico Agronômico",
   "short_name": "AgroScan",
-  "description": "Diagn�stico de pragas e doen�as em hortali�as com IA",
+  "description": "Diagnóstico de pragas e doenças em hortaliças com IA",
   "start_url": "/dashboard.html",
   "display": "standalone",
   "background_color": "#0a0a0a",

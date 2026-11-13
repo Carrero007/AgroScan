@@ -467,12 +467,11 @@ namespace AgroScan.Controllers
 
                 var distribuicao = new List<object>();
                 const string sqlCultura = @"
-    SELECT ISNULL(h.NomePopular, h.NomeCientifico) AS Cultura, COUNT(*) AS Total
-    FROM Diagnosticos d
-    INNER JOIN Hortalicas h ON h.HortalicaId = d.HortalicaId
-    WHERE d.UsuarioId=@uid
-    GROUP BY ISNULL(h.NomePopular, h.NomeCientifico)
-    ORDER BY Total DESC";
+    SELECT ISNULL(NULLIF(LTRIM(RTRIM(h.NomePopular)), ''), h.NomeCientifico) AS Cultura, COUNT(*) AS Total
+    FROM Hortalicas h
+    WHERE h.UsuarioId=@uid
+    GROUP BY ISNULL(NULLIF(LTRIM(RTRIM(h.NomePopular)), ''), h.NomeCientifico)
+    ORDER BY Cultura";
                 using (var cmd = new SqlCommand(sqlCultura, conn))
                 {
                     cmd.Parameters.AddWithValue("@uid", UsuarioIdAtual);
@@ -482,7 +481,7 @@ namespace AgroScan.Controllers
                     while (r.Read())
                     {
                         var c = r["Cultura"].ToString()!;
-                        var t = (int)r["Total"];
+                        var t = 1;
                         temp.Add((c, t));
                         totalGeral += t;
                     }
@@ -789,9 +788,15 @@ namespace AgroScan.Controllers
                     semChave = true
                 });
 
-            var candidatos = (chaveUsuario || string.IsNullOrWhiteSpace(_config["Gemini:Model"]))
-    ? await GeminiModelos.ResolverListaAsync(_http, apiKey, model)
-    : new List<string> { model };
+            // Modelo configurado (rápido, o mesmo da chave do sistema) vem SEMPRE primeiro.
+            // Os modelos descobertos pela chave do usuário (geralmente "thinking"/preview, bem mais lentos) ficam só como fallback.
+            var candidatos = new List<string>();
+            if (chaveUsuario)
+                candidatos.Add(_config["Gemini:ModeloChaveUsuario"] ?? "gemini-3.1-flash-lite"); // cota gratuita maior (500/dia)
+            if (!candidatos.Contains(model)) candidatos.Add(model);
+            if (chaveUsuario)
+                foreach (var m in await GeminiModelos.ResolverListaAsync(_http, apiKey, model))
+                    if (!candidatos.Contains(m)) candidatos.Add(m);
             var idxModelo = 0;
             model = candidatos[0];
 
@@ -852,7 +857,11 @@ namespace AgroScan.Controllers
                         || (int)resp.StatusCode >= 500;
 
                     if (chaveUsuario && resp.StatusCode == System.Net.HttpStatusCode.TooManyRequests)
+                    {
+                        // cota é por modelo: tenta o próximo modelo da chave antes de desistir
+                        if (idxModelo + 1 < candidatos.Count) { model = candidatos[++idxModelo]; continue; }
                         break;
+                    }
 
                     if (resp.IsSuccessStatusCode || !transitorio)
                         break;

@@ -1,5 +1,5 @@
 ﻿// AgroScan Service Worker — network-first (sempre código novo; cache só como fallback offline)
-const CACHE_NAME = 'agroscan-shell-v4';
+const CACHE_NAME = 'agroscan-shell-v5';
 
 self.addEventListener('install', () => { self.skipWaiting(); });
 

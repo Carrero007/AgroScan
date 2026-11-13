@@ -344,7 +344,7 @@ function renderizarResultado(d) {
             <div class="det-card"><div class="det-header">Risco / plantas afetadas</div><div class="det-body">${d.plantasAfetadas || '—'}<br><br><strong>${d.riscoPropagacaoTexto || ''}</strong></div></div>
         </div>
         ${fonteHtml}
-        <div style="display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;">
+        <div class="acoes-row">
             <button class="btn-salvar" id="btnSalvar" onclick="salvarDiagnostico()">Salvar no histórico</button>
             <button class="btn-salvar" id="btnBaixarPdf" onclick="baixarPdfDiagnostico()" style="border-color:var(--text3);color:var(--text3);">Baixar PDF</button>
         </div>`;
