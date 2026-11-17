@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const VIDEO_TUTORIAL_URL = 'https://www.youtube.com/watch?v=COLOQUE_SEU_VIDEO';
+    const VIDEO_TUTORIAL_URL = 'https://youtube.com/shorts/tmS0aAaYNS0?is=oHGryd6JlJ8Y5vf9';
 
     const overlay = document.getElementById('perfilOverlay');
     const btnAbrir = document.getElementById('editPerfilBtn');
